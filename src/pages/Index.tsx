@@ -1,5 +1,8 @@
 import Hero from "@/components/Hero";
-import Destinations from "@/components/Destinations";
+import Search from "@/components/Search";
+import About from "@/components/About";
+import Packages from "@/components/Packages";
+import Accommodations from "@/components/Accommodations";
 import Features from "@/components/Features";
 import Footer from "@/components/Footer";
 
@@ -7,7 +10,10 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <Hero />
-      <Destinations />
+      <Search />
+      <About />
+      <Packages />
+      <Accommodations />
       <Features />
       <Footer />
     </div>
