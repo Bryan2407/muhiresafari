@@ -15,18 +15,6 @@ const About = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          <Card className="p-8 hover:shadow-xl transition-shadow">
-            <h3 className="text-2xl font-bold mb-4 text-foreground">Nossa História</h3>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Fundada em 2009, nossa agência nasceu da paixão por conectar pessoas a destinos incríveis ao redor do mundo. 
-              Começamos como uma pequena operadora e hoje somos referência em turismo de qualidade.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Com uma equipe dedicada de especialistas em viagens, trabalhamos incansavelmente para criar experiências 
-              memoráveis que superam as expectativas dos nossos clientes.
-            </p>
-          </Card>
-
           <div className="relative h-[400px] flex items-center justify-center">
             <div className="relative w-full h-full flex items-center justify-center">
               {[1, 2, 3, 4].map((index) => (
@@ -48,6 +36,18 @@ const About = () => {
               ))}
             </div>
           </div>
+
+          <Card className="p-8 hover:shadow-xl transition-shadow">
+            <h3 className="text-2xl font-bold mb-4 text-foreground">Nossa História</h3>
+            <p className="text-muted-foreground leading-relaxed mb-4">
+              Fundada em 2009, nossa agência nasceu da paixão por conectar pessoas a destinos incríveis ao redor do mundo. 
+              Começamos como uma pequena operadora e hoje somos referência em turismo de qualidade.
+            </p>
+            <p className="text-muted-foreground leading-relaxed">
+              Com uma equipe dedicada de especialistas em viagens, trabalhamos incansavelmente para criar experiências 
+              memoráveis que superam as expectativas dos nossos clientes.
+            </p>
+          </Card>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
