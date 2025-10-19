@@ -27,17 +27,27 @@ const About = () => {
             </p>
           </Card>
 
-          <Card className="p-8 hover:shadow-xl transition-shadow">
-            <h3 className="text-2xl font-bold mb-4 text-foreground">Nossa Missão</h3>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Proporcionar experiências de viagem autênticas e inesquecíveis, com atendimento personalizado e os 
-              melhores preços do mercado.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Acreditamos que viajar não é apenas visitar lugares, mas criar memórias que duram para sempre. 
-              Por isso, cada detalhe é pensado com carinho para tornar sua viagem única.
-            </p>
-          </Card>
+          <div className="relative h-[400px] flex items-center justify-center">
+            <div className="relative w-full h-full flex items-center justify-center">
+              {[1, 2, 3, 4].map((index) => (
+                <div
+                  key={index}
+                  className="absolute w-48 h-64 rounded-lg bg-muted border-4 border-background shadow-lg transition-all duration-300 hover:scale-110 hover:z-50 hover:rotate-0 cursor-pointer"
+                  style={{
+                    transform: `translateX(${(index - 2.5) * 30}px) rotate(${(index - 2.5) * 5}deg)`,
+                    zIndex: index,
+                  }}
+                >
+                  <div className="w-full h-full rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                    <p className="text-muted-foreground text-sm text-center px-4">
+                      Foto {index}<br />
+                      <span className="text-xs">Faça upload da sua imagem</span>
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -60,11 +70,6 @@ const About = () => {
           })}
         </div>
 
-        <div className="mt-12 text-center">
-          <p className="text-muted-foreground italic max-w-2xl mx-auto">
-            "Faça upload de suas fotos da equipe ou do escritório para personalizar esta seção"
-          </p>
-        </div>
       </div>
     </section>
   );
