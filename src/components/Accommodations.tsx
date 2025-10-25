@@ -1,64 +1,68 @@
+import { useState, useEffect } from "react";
 import PackageCard from "./PackageCard";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
-import santoriniImage from "@/assets/destination-santorini.jpg";
-import machuPicchuImage from "@/assets/destination-machu-picchu.jpg";
-import baliImage from "@/assets/destination-bali.jpg";
-import dubaiImage from "@/assets/destination-dubai.jpg";
+import { toast } from "sonner";
 
-const accommodations = [
-  {
-    image: santoriniImage,
-    title: "Villa Vista Mar Santorini",
-    location: "Oia, Santorini",
-    rating: 4.9,
-    price: "R$ 899",
-    duration: "Por noite",
-    capacity: "2-4 pessoas",
-    type: "accommodation" as const
-  },
-  {
-    image: machuPicchuImage,
-    title: "Hotel Boutique Cusco",
-    location: "Centro Histórico, Cusco",
-    rating: 4.7,
-    price: "R$ 450",
-    duration: "Por noite",
-    capacity: "2 pessoas",
-    type: "accommodation" as const
-  },
-  {
-    image: baliImage,
-    title: "Resort & Spa Bali",
-    location: "Seminyak, Bali",
-    rating: 4.8,
-    price: "R$ 650",
-    duration: "Por noite",
-    capacity: "2-3 pessoas",
-    type: "accommodation" as const
-  },
-  {
-    image: dubaiImage,
-    title: "Luxury Hotel Dubai",
-    location: "Downtown Dubai",
-    rating: 5.0,
-    price: "R$ 1.299",
-    duration: "Por noite",
-    capacity: "2-6 pessoas",
-    type: "accommodation" as const
-  }
-];
+const API_BASE = "http://localhost:5000/api";
+
+interface Accommodation {
+  name: string;
+  image: string;
+  location: string;
+  rating: number;
+  price: string;
+  people: string;
+}
 
 const Accommodations = () => {
+  const [accommodations, setAccommodations] = useState<Accommodation[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadAccommodations = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/acomod-package`);
+        const data: Accommodation[] = await res.json();
+        setAccommodations(data);
+      } catch (err) {
+        console.error("Erro ao carregar acomodações:", err);
+        toast.error("Não foi possível carregar as acomodações");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadAccommodations();
+  }, []);
+
   const handleViewMore = (accommodationTitle: string) => {
-    console.log(`Ver mais sobre: ${accommodationTitle}`);
-    // Aqui você pode adicionar navegação para página de detalhes
+    toast.info(`Ver mais sobre: ${accommodationTitle}`);
   };
 
   const handleViewAllAccommodations = () => {
-    console.log("Ver todas as acomodações");
-    // Navegar para página com todas as acomodações
+    toast.info("Ver todas as acomodações");
   };
+
+  if (loading) {
+    return (
+      <section className="py-20 px-4 bg-muted/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex justify-between items-end mb-12">
+            <div className="space-y-4">
+              <div className="h-12 w-64 bg-muted animate-pulse rounded-lg"></div>
+              <div className="h-6 w-96 bg-muted animate-pulse rounded-lg"></div>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-96 bg-muted animate-pulse rounded-lg"></div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-20 px-4 bg-muted/30">
@@ -84,11 +88,18 @@ const Accommodations = () => {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {accommodations.map((accommodation, index) => (
+          {accommodations.slice(0, 4).map((accommodation, index) => (
             <PackageCard 
-              key={index} 
-              {...accommodation}
-              onViewMore={() => handleViewMore(accommodation.title)}
+              key={index}
+              image={`${API_BASE.replace("/api", "")}/${accommodation.image}`}
+              title={accommodation.name}
+              location={accommodation.location || "Localização"}
+              rating={accommodation.rating || 4.5}
+              price={`R$ ${accommodation.price}`}
+              duration="Por noite"
+              capacity={accommodation.people || "2-4 pessoas"}
+              type="accommodation"
+              onViewMore={() => handleViewMore(accommodation.name)}
             />
           ))}
         </div>

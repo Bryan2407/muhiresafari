@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import heroImage from "@/assets/hero-beach.jpg";
 import santoriniImage from "@/assets/destination-santorini.jpg";
@@ -5,41 +6,83 @@ import machuPicchuImage from "@/assets/destination-machu-picchu.jpg";
 import baliImage from "@/assets/destination-bali.jpg";
 import Autoplay from "embla-carousel-autoplay";
 
-const banners = [
+const API_BASE = "http://localhost:5000/api";
+
+interface Banner {
+  image: string;
+  text: string;
+  slogan: string;
+}
+
+const fallbackBanners = [
   {
     image: heroImage,
-    title: "Descubra Seu Próximo",
-    subtitle: "Destino de Sonho",
-    description: "Experiências únicas ao redor do mundo esperando por você"
+    text: "Descubra Seu Próximo Destino de Sonho",
+    slogan: "Experiências únicas ao redor do mundo esperando por você"
   },
   {
     image: santoriniImage,
-    title: "Ilhas Gregas",
-    subtitle: "Paradisíacas",
-    description: "Explore as maravilhosas ilhas da Grécia"
+    text: "Ilhas Gregas Paradisíacas",
+    slogan: "Explore as maravilhosas ilhas da Grécia"
   },
   {
     image: machuPicchuImage,
-    title: "Aventuras",
-    subtitle: "Inesquecíveis",
-    description: "Conheça as maravilhas do mundo antigo"
+    text: "Aventuras Inesquecíveis",
+    slogan: "Conheça as maravilhas do mundo antigo"
   },
   {
     image: baliImage,
-    title: "Cultura e",
-    subtitle: "Relaxamento",
-    description: "Descubra o paraíso tropical de Bali"
+    text: "Cultura e Relaxamento",
+    slogan: "Descubra o paraíso tropical de Bali"
   }
 ];
 
 const Hero = () => {
+  const [banners, setBanners] = useState(fallbackBanners);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadBanners = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/banners`);
+        const data: Banner[] = await res.json();
+        
+        if (data && data.length > 0) {
+          const formattedBanners = data.map((b) => ({
+            image: `${API_BASE.replace("/api", "")}/${b.image}`,
+            text: b.text || "",
+            slogan: b.slogan || ""
+          }));
+          setBanners(formattedBanners);
+        }
+      } catch (err) {
+        console.error("Erro ao carregar banners da API:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadBanners();
+  }, []);
+
+  if (loading) {
+    return (
+      <section className="relative h-screen flex items-center justify-center overflow-hidden bg-muted">
+        <div className="animate-pulse text-center">
+          <div className="h-12 w-64 bg-muted-foreground/20 rounded-lg mx-auto mb-4"></div>
+          <div className="h-6 w-96 bg-muted-foreground/20 rounded-lg mx-auto"></div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
       <Carousel
         opts={{ loop: true }}
         plugins={[
           Autoplay({
-            delay: 5000,
+            delay: 8000,
           }),
         ]}
         className="w-full h-full"
@@ -58,13 +101,13 @@ const Hero = () => {
                 <div className="relative z-10 h-full flex items-center justify-center text-center px-4 max-w-5xl mx-auto">
                   <div className="animate-fade-in">
                     <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
-                      {banner.title}
-                      <span className="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                        {banner.subtitle}
+                      {banner.text.split(" ").slice(0, -2).join(" ")}
+                      <span className="block bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mt-2">
+                        {banner.text.split(" ").slice(-2).join(" ")}
                       </span>
                     </h1>
                     <p className="text-xl md:text-2xl text-white/90 mb-8 font-light">
-                      {banner.description}
+                      {banner.slogan}
                     </p>
                   </div>
                 </div>

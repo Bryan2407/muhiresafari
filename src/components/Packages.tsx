@@ -1,64 +1,70 @@
+import { useState, useEffect } from "react";
 import PackageCard from "./PackageCard";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
-import santoriniImage from "@/assets/destination-santorini.jpg";
-import machuPicchuImage from "@/assets/destination-machu-picchu.jpg";
-import baliImage from "@/assets/destination-bali.jpg";
-import dubaiImage from "@/assets/destination-dubai.jpg";
+import { toast } from "sonner";
 
-const packages = [
-  {
-    image: santoriniImage,
-    title: "Pacote Grécia Completo",
-    location: "Santorini, Grécia",
-    rating: 4.9,
-    price: "R$ 3.299",
-    duration: "7 dias",
-    capacity: "2-4 pessoas",
-    type: "package" as const
-  },
-  {
-    image: machuPicchuImage,
-    title: "Aventura Inca",
-    location: "Cusco, Peru",
-    rating: 4.8,
-    price: "R$ 2.899",
-    duration: "5 dias",
-    capacity: "2-6 pessoas",
-    type: "package" as const
-  },
-  {
-    image: baliImage,
-    title: "Pacote Bali Relaxante",
-    location: "Ubud, Bali",
-    rating: 4.9,
-    price: "R$ 2.499",
-    duration: "10 dias",
-    capacity: "2 pessoas",
-    type: "package" as const
-  },
-  {
-    image: dubaiImage,
-    title: "Luxo em Dubai",
-    location: "Dubai, UAE",
-    rating: 4.7,
-    price: "R$ 4.199",
-    duration: "6 dias",
-    capacity: "2-4 pessoas",
-    type: "package" as const
-  }
-];
+const API_BASE = "http://localhost:5000/api";
+const IMAGE_BASE = "http://localhost:5000/uploads/packages";
+
+interface Package {
+  name: string;
+  image: string;
+  location: string;
+  rating: number;
+  price: string;
+  duration: string;
+  people: string;
+}
 
 const Packages = () => {
+  const [packages, setPackages] = useState<Package[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadPackages = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/packages`);
+        const data: Package[] = await res.json();
+        setPackages(data);
+      } catch (err) {
+        console.error("Erro ao carregar pacotes:", err);
+        toast.error("Não foi possível carregar os pacotes");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadPackages();
+  }, []);
+
   const handleViewMore = (packageTitle: string) => {
-    console.log(`Ver mais sobre: ${packageTitle}`);
-    // Aqui você pode adicionar navegação para página de detalhes
+    toast.info(`Ver mais sobre: ${packageTitle}`);
   };
 
   const handleViewAllPackages = () => {
-    console.log("Ver todos os pacotes");
-    // Navegar para página com todos os pacotes
+    toast.info("Ver todos os pacotes");
   };
+
+  if (loading) {
+    return (
+      <section className="py-20 px-4 bg-background">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex justify-between items-end mb-12">
+            <div className="space-y-4">
+              <div className="h-12 w-64 bg-muted animate-pulse rounded-lg"></div>
+              <div className="h-6 w-96 bg-muted animate-pulse rounded-lg"></div>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-96 bg-muted animate-pulse rounded-lg"></div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-20 px-4 bg-background">
@@ -84,11 +90,18 @@ const Packages = () => {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {packages.map((pkg, index) => (
+          {packages.slice(0, 4).map((pkg, index) => (
             <PackageCard 
-              key={index} 
-              {...pkg}
-              onViewMore={() => handleViewMore(pkg.title)}
+              key={index}
+              image={`${IMAGE_BASE}/${pkg.image}`}
+              title={pkg.name}
+              location={pkg.location || "Destino"}
+              rating={pkg.rating || 4.5}
+              price={`R$ ${pkg.price}`}
+              duration={pkg.duration || "0 dias"}
+              capacity={pkg.people || "2-4 pessoas"}
+              type="package"
+              onViewMore={() => handleViewMore(pkg.name)}
             />
           ))}
         </div>
