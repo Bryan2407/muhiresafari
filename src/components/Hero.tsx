@@ -49,7 +49,7 @@ const Hero = () => {
         
         if (data && data.length > 0) {
           const formattedBanners = data.map((b) => ({
-            image: `${API_BASE.replace("/api", "")}/${b.image}`,
+            image: `${API_BASE.replace("/api", "")}/${b.image.replace(/\\/g, '/')}`,
             text: b.text || "",
             slogan: b.slogan || ""
           }));
