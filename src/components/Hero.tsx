@@ -106,7 +106,7 @@ const Hero = () => {
                         {banner.text.split(" ").slice(-2).join(" ")}
                       </span>
                     </h1>
-                    <p className="text-xl md:text-2xl text-white/90 mb-8 font-light">
+                    <p className="text-lg md:text-xl lg:text-2xl text-white mb-8 font-light leading-relaxed max-w-3xl mx-auto drop-shadow-lg backdrop-blur-sm bg-black/10 px-6 py-4 rounded-lg border border-white/10">
                       {banner.slogan}
                     </p>
                   </div>
