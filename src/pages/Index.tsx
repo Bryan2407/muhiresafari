@@ -1,4 +1,3 @@
-import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Search from "@/components/Search";
 import CategoryFilters from "@/components/CategoryFilters";
@@ -11,7 +10,6 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <div className="min-h-screen">
-      <Header />
       <Hero />
       <CategoryFilters />
       <Search />
