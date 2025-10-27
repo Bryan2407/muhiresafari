@@ -55,13 +55,29 @@ const Search = () => {
         </div>
 
         <div className="flex flex-wrap gap-2 mt-6 justify-center">
-          {["Complete Packages", "Accommodations", "Beaches", "Mountains", "Adventure", "Family"].map((tag) => (
+          {[
+            { label: "Home", target: "top" },
+            { label: "About Us", target: "about" },
+            { label: "Rwanda Tours", target: "packages" },
+            { label: "Destination", target: "destinations" },
+            { label: "Acomodation", target: "accommodations" },
+            { label: "Contact Us", target: "contact" }
+          ].map((item) => (
             <button
-              key={tag}
-              onClick={() => setSearchQuery(tag)}
+              key={item.label}
+              onClick={() => {
+                if (item.target === "top") {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else {
+                  const element = document.getElementById(item.target);
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                  }
+                }
+              }}
               className="px-4 py-2 bg-background hover:bg-primary hover:text-primary-foreground rounded-full border border-border transition-all text-sm font-medium"
             >
-              {tag}
+              {item.label}
             </button>
           ))}
         </div>
