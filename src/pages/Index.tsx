@@ -1,3 +1,4 @@
+import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Search from "@/components/Search";
 import About from "@/components/About";
@@ -9,13 +10,25 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <div className="min-h-screen">
+      <Header />
       <Hero />
       <Search />
-      <About />
-      <Packages />
-      <Accommodations />
+      <div id="about">
+        <About />
+      </div>
+      <div id="packages">
+        <Packages />
+      </div>
+      <div id="destinations">
+        {/* Destinations section placeholder */}
+      </div>
+      <div id="accommodations">
+        <Accommodations />
+      </div>
       <Features />
-      <Footer />
+      <div id="contact">
+        <Footer />
+      </div>
     </div>
   );
 };
