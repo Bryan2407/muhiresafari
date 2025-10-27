@@ -7,10 +7,10 @@ const About = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            Sobre Nós
+            About Us
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Transformamos sonhos em realidade há mais de 15 anos, oferecendo experiências únicas de viagem
+            Turning dreams into reality for over 15 years, offering unique travel experiences
           </p>
         </div>
 
@@ -28,8 +28,8 @@ const About = () => {
                 >
                   <div className="w-full h-full rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
                     <p className="text-muted-foreground text-sm text-center px-4">
-                      Foto {index}<br />
-                      <span className="text-xs">Faça upload da sua imagem</span>
+                      Photo {index}<br />
+                      <span className="text-xs">Upload your image</span>
                     </p>
                   </div>
                 </div>
@@ -38,24 +38,24 @@ const About = () => {
           </div>
 
           <Card className="p-8 hover:shadow-xl transition-shadow">
-            <h3 className="text-2xl font-bold mb-4 text-foreground">Nossa História</h3>
+            <h3 className="text-2xl font-bold mb-4 text-foreground">Our Story</h3>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Fundada em 2009, nossa agência nasceu da paixão por conectar pessoas a destinos incríveis ao redor do mundo. 
-              Começamos como uma pequena operadora e hoje somos referência em turismo de qualidade.
+              Founded in 2009, our agency was born from a passion for connecting people to incredible destinations around the world. 
+              We started as a small operator and today we are a reference in quality tourism.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Com uma equipe dedicada de especialistas em viagens, trabalhamos incansavelmente para criar experiências 
-              memoráveis que superam as expectativas dos nossos clientes.
+              With a dedicated team of travel experts, we work tirelessly to create memorable experiences 
+              that exceed our clients' expectations.
             </p>
           </Card>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { icon: Users, number: "50.000+", label: "Clientes Satisfeitos" },
-            { icon: Globe, number: "150+", label: "Destinos" },
-            { icon: Award, number: "15+", label: "Anos de Experiência" },
-            { icon: Heart, number: "98%", label: "Taxa de Satisfação" }
+            { icon: Users, number: "50,000+", label: "Satisfied Clients" },
+            { icon: Globe, number: "150+", label: "Destinations" },
+            { icon: Award, number: "15+", label: "Years of Experience" },
+            { icon: Heart, number: "98%", label: "Satisfaction Rate" }
           ].map((stat, index) => {
             const Icon = stat.icon;
             return (

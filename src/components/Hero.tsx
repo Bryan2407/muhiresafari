@@ -17,23 +17,23 @@ interface Banner {
 const fallbackBanners = [
   {
     image: heroImage,
-    text: "Descubra Seu Próximo Destino de Sonho",
-    slogan: "Experiências únicas ao redor do mundo esperando por você"
+    text: "Discover Your Next Dream Destination",
+    slogan: "Unique experiences around the world waiting for you"
   },
   {
     image: santoriniImage,
-    text: "Ilhas Gregas Paradisíacas",
-    slogan: "Explore as maravilhosas ilhas da Grécia"
+    text: "Paradisiac Greek Islands",
+    slogan: "Explore the wonderful islands of Greece"
   },
   {
     image: machuPicchuImage,
-    text: "Aventuras Inesquecíveis",
-    slogan: "Conheça as maravilhas do mundo antigo"
+    text: "Unforgettable Adventures",
+    slogan: "Discover the wonders of the ancient world"
   },
   {
     image: baliImage,
-    text: "Cultura e Relaxamento",
-    slogan: "Descubra o paraíso tropical de Bali"
+    text: "Culture and Relaxation",
+    slogan: "Discover the tropical paradise of Bali"
   }
 ];
 
@@ -56,7 +56,7 @@ const Hero = () => {
           setBanners(formattedBanners);
         }
       } catch (err) {
-        console.error("Erro ao carregar banners da API:", err);
+        console.error("Error loading banners from API:", err);
       } finally {
         setLoading(false);
       }

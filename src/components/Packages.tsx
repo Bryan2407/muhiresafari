@@ -28,8 +28,8 @@ const Packages = () => {
         const data: Package[] = await res.json();
         setPackages(data);
       } catch (err) {
-        console.error("Erro ao carregar pacotes:", err);
-        toast.error("Não foi possível carregar os pacotes");
+        console.error("Error loading packages:", err);
+        toast.error("Could not load packages");
       } finally {
         setLoading(false);
       }
@@ -39,11 +39,11 @@ const Packages = () => {
   }, []);
 
   const handleViewMore = (packageTitle: string) => {
-    toast.info(`Ver mais sobre: ${packageTitle}`);
+    toast.info(`View more about: ${packageTitle}`);
   };
 
   const handleViewAllPackages = () => {
-    toast.info("Ver todos os pacotes");
+    toast.info("View all packages");
   };
 
   if (loading) {
@@ -72,10 +72,10 @@ const Packages = () => {
         <div className="flex justify-between items-end mb-12">
           <div>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              Pacotes de Viagem
+              Travel Packages
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl">
-              Experiências completas com tudo incluído para você relaxar
+              Complete all-inclusive experiences for you to relax
             </p>
           </div>
           <Button 
@@ -84,7 +84,7 @@ const Packages = () => {
             onClick={handleViewAllPackages}
             className="hidden md:flex items-center gap-2 group"
           >
-            Ver Todos
+            View All
             <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Button>
         </div>
@@ -95,11 +95,11 @@ const Packages = () => {
               key={index}
               image={`${IMAGE_BASE}/${pkg.image}`}
               title={pkg.name}
-              location={pkg.location || "Destino"}
+              location={pkg.location || "Destination"}
               rating={pkg.rating || 4.5}
-              price={`R$ ${pkg.price}`}
-              duration={pkg.duration || "0 dias"}
-              capacity={pkg.people || "2-4 pessoas"}
+              price={`$ ${pkg.price}`}
+              duration={pkg.duration || "0 days"}
+              capacity={pkg.people || "2-4 people"}
               type="package"
               onViewMore={() => handleViewMore(pkg.name)}
             />
@@ -113,7 +113,7 @@ const Packages = () => {
             onClick={handleViewAllPackages}
             className="w-full sm:w-auto"
           >
-            Ver Todos os Pacotes
+            View All Packages
             <ChevronRight className="h-4 w-4 ml-2" />
           </Button>
         </div>

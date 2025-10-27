@@ -3,23 +3,23 @@ import { Shield, Globe, HeadphonesIcon, Award } from "lucide-react";
 const features = [
   {
     icon: Shield,
-    title: "Pagamento Seguro",
-    description: "Suas transações 100% protegidas"
+    title: "Secure Payment",
+    description: "Your transactions 100% protected"
   },
   {
     icon: Globe,
-    title: "Destinos Globais",
-    description: "Mais de 150 países disponíveis"
+    title: "Global Destinations",
+    description: "Over 150 countries available"
   },
   {
     icon: HeadphonesIcon,
-    title: "Suporte 24/7",
-    description: "Atendimento sempre que precisar"
+    title: "24/7 Support",
+    description: "Service whenever you need it"
   },
   {
     icon: Award,
-    title: "Melhor Preço",
-    description: "Garantia do menor preço do mercado"
+    title: "Best Price",
+    description: "Lowest price guarantee on the market"
   }
 ];
 

@@ -8,9 +8,9 @@ const Search = () => {
 
   const handleSearch = () => {
     if (searchQuery.trim()) {
-      // Implementar busca no conteúdo do site
-      console.log("Buscando por:", searchQuery);
-      // Aqui você pode adicionar lógica para filtrar pacotes, acomodações, etc.
+      // Implement search in site content
+      console.log("Searching for:", searchQuery);
+      // Here you can add logic to filter packages, accommodations, etc.
     }
   };
 
@@ -25,10 +25,10 @@ const Search = () => {
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-6">
           <h2 className="text-3xl md:text-4xl font-bold mb-2 text-foreground">
-            Encontre Seu Destino Perfeito
+            Find Your Perfect Destination
           </h2>
           <p className="text-muted-foreground">
-            Busque por destinos, pacotes e acomodações
+            Search for destinations, packages and accommodations
           </p>
         </div>
         
@@ -37,7 +37,7 @@ const Search = () => {
             <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground h-5 w-5" />
             <Input
               type="text"
-              placeholder="Digite o destino, tipo de viagem ou atividade..."
+              placeholder="Enter destination, type of travel or activity..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyPress={handleKeyPress}
@@ -50,12 +50,12 @@ const Search = () => {
             className="h-12 px-8"
           >
             <SearchIcon className="h-5 w-5 mr-2" />
-            Buscar
+            Search
           </Button>
         </div>
 
         <div className="flex flex-wrap gap-2 mt-6 justify-center">
-          {["Pacotes Completos", "Acomodações", "Praias", "Montanhas", "Aventura", "Família"].map((tag) => (
+          {["Complete Packages", "Accommodations", "Beaches", "Mountains", "Adventure", "Family"].map((tag) => (
             <button
               key={tag}
               onClick={() => setSearchQuery(tag)}

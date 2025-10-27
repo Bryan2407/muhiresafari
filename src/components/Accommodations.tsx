@@ -26,8 +26,8 @@ const Accommodations = () => {
         const data: Accommodation[] = await res.json();
         setAccommodations(data);
       } catch (err) {
-        console.error("Erro ao carregar acomodações:", err);
-        toast.error("Não foi possível carregar as acomodações");
+        console.error("Error loading accommodations:", err);
+        toast.error("Could not load accommodations");
       } finally {
         setLoading(false);
       }
@@ -37,11 +37,11 @@ const Accommodations = () => {
   }, []);
 
   const handleViewMore = (accommodationTitle: string) => {
-    toast.info(`Ver mais sobre: ${accommodationTitle}`);
+    toast.info(`View more about: ${accommodationTitle}`);
   };
 
   const handleViewAllAccommodations = () => {
-    toast.info("Ver todas as acomodações");
+    toast.info("View all accommodations");
   };
 
   if (loading) {
@@ -70,10 +70,10 @@ const Accommodations = () => {
         <div className="flex justify-between items-end mb-12">
           <div>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              Acomodações
+              Accommodations
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl">
-              Hospedagens selecionadas com conforto e qualidade garantidos
+              Selected accommodations with guaranteed comfort and quality
             </p>
           </div>
           <Button 
@@ -82,7 +82,7 @@ const Accommodations = () => {
             onClick={handleViewAllAccommodations}
             className="hidden md:flex items-center gap-2 group"
           >
-            Ver Todas
+            View All
             <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Button>
         </div>
@@ -93,11 +93,11 @@ const Accommodations = () => {
               key={index}
               image={`${API_BASE.replace("/api", "")}/${accommodation.image}`}
               title={accommodation.name}
-              location={accommodation.location || "Localização"}
+              location={accommodation.location || "Location"}
               rating={accommodation.rating || 4.5}
-              price={`R$ ${accommodation.price}`}
-              duration="Por noite"
-              capacity={accommodation.people || "2-4 pessoas"}
+              price={`$ ${accommodation.price}`}
+              duration="Per night"
+              capacity={accommodation.people || "2-4 people"}
               type="accommodation"
               onViewMore={() => handleViewMore(accommodation.name)}
             />
@@ -111,7 +111,7 @@ const Accommodations = () => {
             onClick={handleViewAllAccommodations}
             className="w-full sm:w-auto"
           >
-            Ver Todas as Acomodações
+            View All Accommodations
             <ChevronRight className="h-4 w-4 ml-2" />
           </Button>
         </div>
