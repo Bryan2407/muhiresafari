@@ -1,3 +1,7 @@
+import aboutHiking from "@/assets/about-hiking.jpg";
+import aboutGroup from "@/assets/about-group.jpg";
+import aboutTeam from "@/assets/about-team.jpg";
+import aboutSafari from "@/assets/about-safari.jpg";
 import { Card } from "@/components/ui/card";
 import { Users, Award, Globe, Heart } from "lucide-react";
 
@@ -15,26 +19,27 @@ const About = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          <div className="relative h-[400px] flex items-center justify-center">
-            <div className="relative w-full h-full flex items-center justify-center">
-              {[1, 2, 3, 4].map((index) => (
-                <div
-                  key={index}
-                  className="absolute w-48 h-64 rounded-lg bg-muted border-4 border-background shadow-lg transition-all duration-300 hover:scale-110 hover:z-50 hover:rotate-0 cursor-pointer"
-                  style={{
-                    transform: `translateX(${(index - 2.5) * 30}px) rotate(${(index - 2.5) * 5}deg)`,
-                    zIndex: index,
-                  }}
-                >
-                  <div className="w-full h-full rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                    <p className="text-muted-foreground text-sm text-center px-4">
-                      Photo {index}<br />
-                      <span className="text-xs">Upload your image</span>
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 gap-6">
+            <img 
+              src={aboutHiking}
+              alt="Hiking in Rwanda"
+              className="w-full h-72 object-cover rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300"
+            />
+            <img 
+              src={aboutGroup}
+              alt="Tour Group"
+              className="w-full h-72 object-cover rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300 mt-8"
+            />
+            <img 
+              src={aboutTeam}
+              alt="Our Team"
+              className="w-full h-72 object-cover rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300 -mt-8"
+            />
+            <img 
+              src={aboutSafari}
+              alt="Safari Tours"
+              className="w-full h-72 object-cover rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300"
+            />
           </div>
 
           <Card className="p-8 hover:shadow-xl transition-shadow">

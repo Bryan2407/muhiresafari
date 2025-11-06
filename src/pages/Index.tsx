@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Search from "@/components/Search";
 import About from "@/components/About";
 import Packages from "@/components/Packages";
+import Destinations from "@/components/Destinations";
 import Accommodations from "@/components/Accommodations";
 import Features from "@/components/Features";
 import Footer from "@/components/Footer";
@@ -20,7 +21,7 @@ const Index = () => {
         <Packages />
       </div>
       <div id="destinations">
-        {/* Destinations section placeholder */}
+        <Destinations />
       </div>
       <div id="accommodations">
         <Accommodations />

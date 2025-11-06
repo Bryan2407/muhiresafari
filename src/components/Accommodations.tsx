@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import PackageCard from "./PackageCard";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
@@ -13,11 +14,13 @@ interface Accommodation {
   rating: number;
   price: string;
   people: string;
+  description?: string;
 }
 
 const Accommodations = () => {
   const [accommodations, setAccommodations] = useState<Accommodation[]>([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const loadAccommodations = async () => {
@@ -41,7 +44,7 @@ const Accommodations = () => {
   };
 
   const handleViewAllAccommodations = () => {
-    toast.info("View all accommodations");
+    navigate("/all-accommodations");
   };
 
   if (loading) {
@@ -95,9 +98,7 @@ const Accommodations = () => {
               title={accommodation.name}
               location={accommodation.location || "Location"}
               rating={accommodation.rating || 4.5}
-              price={`$ ${accommodation.price}`}
-              duration="Per night"
-              capacity={accommodation.people || "2-4 people"}
+              description={accommodation.description}
               type="accommodation"
               onViewMore={() => handleViewMore(accommodation.name)}
             />

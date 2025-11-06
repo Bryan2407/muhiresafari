@@ -8,7 +8,7 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 38 28% 96%;
     --foreground: 25 30% 15%;
 
     --card: 0 0% 100%;
@@ -23,7 +23,7 @@ All colors MUST be HSL.
     --secondary: 35 75% 55%;
     --secondary-foreground: 25 30% 15%;
 
-    --muted: 40 25% 95%;
+    --muted: 38 25% 92%;
     --muted-foreground: 25 20% 45%;
 
     --accent: 150 65% 45%;

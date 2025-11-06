@@ -7,9 +7,10 @@ interface PackageCardProps {
   title: string;
   location: string;
   rating: number;
-  price: string;
-  duration: string;
-  capacity: string;
+  description?: string;
+  price?: string;
+  duration?: string;
+  capacity?: string;
   type: "package" | "accommodation";
   onViewMore?: () => void;
 }
@@ -19,6 +20,7 @@ const PackageCard = ({
   title, 
   location, 
   rating, 
+  description,
   price, 
   duration, 
   capacity, 
@@ -55,26 +57,36 @@ const PackageCard = ({
           <span className="text-sm">{location}</span>
         </div>
         
-        <div className="flex gap-4 mb-4 text-sm text-muted-foreground">
-          <div className="flex items-center gap-1">
-            <Calendar className="h-4 w-4" />
-            <span>{duration}</span>
+        {description && (
+          <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
+            {description}
+          </p>
+        )}
+        
+        {duration && capacity && (
+          <div className="flex gap-4 mb-4 text-sm text-muted-foreground">
+            <div className="flex items-center gap-1">
+              <Calendar className="h-4 w-4" />
+              <span>{duration}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <Users className="h-4 w-4" />
+              <span>{capacity}</span>
+            </div>
           </div>
-          <div className="flex items-center gap-1">
-            <Users className="h-4 w-4" />
-            <span>{capacity}</span>
-          </div>
-        </div>
+        )}
 
         <div className="flex items-center justify-between">
-          <div>
-            <span className="text-sm text-muted-foreground">A partir de</span>
-            <p className="text-2xl font-bold text-primary">{price}</p>
-          </div>
+          {price && (
+            <div>
+              <span className="text-sm text-muted-foreground">A partir de</span>
+              <p className="text-2xl font-bold text-primary">{price}</p>
+            </div>
+          )}
           <Button 
             size="icon"
             variant="outline"
-            className="rounded-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all"
+            className="rounded-full group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all ml-auto"
             onClick={(e) => {
               e.stopPropagation();
               onViewMore?.();

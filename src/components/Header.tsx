@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -7,75 +8,64 @@ import {
 } from "@/components/ui/navigation-menu";
 
 const Header = () => {
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="max-w-7xl mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Explore the World
-          </h1>
+          <Link to="/">
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent cursor-pointer">
+              Explore the World
+            </h1>
+          </Link>
           
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  className={navigationMenuTriggerStyle()}
-                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                >
-                  Home
-                </NavigationMenuLink>
+                <Link to="/">
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Home
+                  </NavigationMenuLink>
+                </Link>
               </NavigationMenuItem>
               
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  className={navigationMenuTriggerStyle()}
-                  onClick={() => scrollToSection("about")}
-                >
-                  About Us
-                </NavigationMenuLink>
+                <Link to="/about-us">
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    About Us
+                  </NavigationMenuLink>
+                </Link>
               </NavigationMenuItem>
               
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  className={navigationMenuTriggerStyle()}
-                  onClick={() => scrollToSection("packages")}
-                >
-                  Rwanda Tours
-                </NavigationMenuLink>
+                <Link to="/rwanda-tours">
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Rwanda Tours
+                  </NavigationMenuLink>
+                </Link>
               </NavigationMenuItem>
               
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  className={navigationMenuTriggerStyle()}
-                  onClick={() => scrollToSection("destinations")}
-                >
-                  Destination
-                </NavigationMenuLink>
+                <Link to="/destination">
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Destination
+                  </NavigationMenuLink>
+                </Link>
               </NavigationMenuItem>
               
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  className={navigationMenuTriggerStyle()}
-                  onClick={() => scrollToSection("accommodations")}
-                >
-                  Acomodation
-                </NavigationMenuLink>
+                <Link to="/accommodation">
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Acomodation
+                  </NavigationMenuLink>
+                </Link>
               </NavigationMenuItem>
               
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  className={navigationMenuTriggerStyle()}
-                  onClick={() => scrollToSection("contact")}
-                >
-                  Contact Us
-                </NavigationMenuLink>
+                <Link to="/contact-us">
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Contact Us
+                  </NavigationMenuLink>
+                </Link>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
