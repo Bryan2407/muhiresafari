@@ -82,7 +82,7 @@ const AllAccommodations = () => {
             {accommodations.map((accommodation) => (
               <PackageCard
                 key={accommodation._id}
-                image={`http://localhost:5000/${accommodation.images[0]}`}
+                image={`http://localhost:5000/uploads/acomodations/${accommodation.images[0]}`}
                 title={accommodation.name}
                 location={accommodation.location || accommodation.package?.name || "Destination"}
                 rating={4.5}

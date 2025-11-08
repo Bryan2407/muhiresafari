@@ -97,7 +97,7 @@ const AccommodationDetails = () => {
           <div className="space-y-4">
             <div className="relative overflow-hidden rounded-lg shadow-xl h-[500px]">
               <img
-                src={`http://localhost:5000/${accommodation.images[selectedImage]}`}
+                src={`http://localhost:5000/uploads/acomodations/${accommodation.images[selectedImage]}`}
                 alt={accommodation.name}
                 className="w-full h-full object-cover"
               />
@@ -115,7 +115,7 @@ const AccommodationDetails = () => {
                     }`}
                   >
                     <img
-                      src={`http://localhost:5000/${image}`}
+                      src={`http://localhost:5000/uploads/acomodations/${image}`}
                       alt={`${accommodation.name} ${index + 1}`}
                       className="w-full h-24 object-cover"
                     />
