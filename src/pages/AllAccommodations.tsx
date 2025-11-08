@@ -1,31 +1,35 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
+import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
 import PackageCard from "@/components/PackageCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
+import accommodationsBannerImage from "@/assets/about-group.jpg";
 
 interface Accommodation {
-  id: string;
+  _id: string;
   name: string;
-  image: string;
-  location: string;
-  rating: number;
-  price: string;
-  people: string;
+  images: string[];
+  location?: string;
   description?: string;
+  package?: {
+    name: string;
+  };
 }
 
 const AllAccommodations = () => {
   const [accommodations, setAccommodations] = useState<Accommodation[]>([]);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchAccommodations = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/acomod-package");
-        const data = await response.json();
-        setAccommodations(data);
+        const response = await fetch("http://localhost:5000/api/acomodations");
+        const result = await response.json();
+        setAccommodations(result.data || []);
       } catch (error) {
         console.error("Error fetching accommodations:", error);
         toast.error("Failed to load accommodations");
@@ -38,19 +42,20 @@ const AllAccommodations = () => {
   }, []);
 
   const handleViewMore = (id: string) => {
-    toast.info(`Viewing details for accommodation ${id}`);
+    navigate(`/accommodation/${id}`);
   };
 
   if (loading) {
     return (
       <div className="min-h-screen">
         <Header />
+        <Banner 
+          image={accommodationsBannerImage}
+          title="All Accommodations"
+          subtitle="Discover all our comfortable accommodations for your perfect stay"
+        />
         <section className="py-20 px-4">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <Skeleton className="h-12 w-64 mx-auto mb-4" />
-              <Skeleton className="h-6 w-96 mx-auto" />
-            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <Skeleton key={i} className="h-96 w-full" />
@@ -66,28 +71,24 @@ const AllAccommodations = () => {
   return (
     <div className="min-h-screen">
       <Header />
+      <Banner 
+        image={accommodationsBannerImage}
+        title="All Accommodations"
+        subtitle="Discover all our comfortable accommodations for your perfect stay"
+      />
       <section className="py-20 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              All Accommodations
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Discover all our comfortable accommodations for your perfect stay
-            </p>
-          </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {accommodations.map((accommodation) => (
               <PackageCard
-                key={accommodation.id}
-                image={accommodation.image}
+                key={accommodation._id}
+                image={`http://localhost:5000/${accommodation.images[0]}`}
                 title={accommodation.name}
-                location={accommodation.location}
-                rating={accommodation.rating}
+                location={accommodation.location || accommodation.package?.name || "Destination"}
+                rating={4.5}
                 description={accommodation.description}
                 type="accommodation"
-                onViewMore={() => handleViewMore(accommodation.id)}
+                onViewMore={() => handleViewMore(accommodation._id)}
               />
             ))}
           </div>

@@ -1,10 +1,12 @@
 import Header from "@/components/Header";
+import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, MapPin } from "lucide-react";
+import contactBannerImage from "@/assets/about-team.jpg";
 
 const ContactUs = () => {
   const handleSubmit = (e: React.FormEvent) => {
@@ -15,17 +17,14 @@ const ContactUs = () => {
   return (
     <div className="min-h-screen">
       <Header />
+      <Banner 
+        image={contactBannerImage}
+        title="Contact Us"
+        subtitle="Get in touch with us for any questions or bookings"
+      />
+
       <section className="py-20 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              Contact Us
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Get in touch with us for any questions or bookings
-            </p>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <Card>
               <CardContent className="p-8">

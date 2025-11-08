@@ -37,17 +37,9 @@ const Header = () => {
               </NavigationMenuItem>
               
               <NavigationMenuItem>
-                <Link to="/rwanda-tours">
+                <Link to="/packages">
                   <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Rwanda Tours
-                  </NavigationMenuLink>
-                </Link>
-              </NavigationMenuItem>
-              
-              <NavigationMenuItem>
-                <Link to="/destination">
-                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Destination
+                    Packages
                   </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
@@ -55,7 +47,7 @@ const Header = () => {
               <NavigationMenuItem>
                 <Link to="/accommodation">
                   <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Acomodation
+                    Accommodation
                   </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>

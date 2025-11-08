@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
+import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
 import PackageCard from "@/components/PackageCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
+import packagesBannerImage from "@/assets/about-hiking.jpg";
 
 interface Package {
   id: string;
@@ -67,16 +69,13 @@ const AllPackages = () => {
   return (
     <div className="min-h-screen">
       <Header />
+      <Banner 
+        image={packagesBannerImage}
+        title="All Travel Packages"
+        subtitle="Explore all our amazing travel packages and find your perfect adventure"
+      />
       <section className="py-20 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              All Travel Packages
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Explore all our amazing travel packages and find your perfect adventure
-            </p>
-          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {packages.map((pkg) => (
