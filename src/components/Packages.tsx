@@ -9,13 +9,11 @@ const API_BASE = "http://localhost:5000/api";
 const IMAGE_BASE = "http://localhost:5000/uploads/packages";
 
 interface Package {
+  _id: string;
   name: string;
   image: string;
-  location: string;
-  rating: number;
-  price: string;
-  duration: string;
-  people: string;
+  location?: string;
+  rating?: number;
   description?: string;
 }
 
@@ -28,8 +26,8 @@ const Packages = () => {
     const loadPackages = async () => {
       try {
         const res = await fetch(`${API_BASE}/packages`);
-        const data: Package[] = await res.json();
-        setPackages(data);
+        const result = await res.json();
+        setPackages(result.data || result);
       } catch (err) {
         console.error("Error loading packages:", err);
         toast.error("Could not load packages");
@@ -93,17 +91,14 @@ const Packages = () => {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {packages.slice(0, 4).map((pkg, index) => (
+          {packages.slice(0, 4).map((pkg) => (
             <PackageCard 
-              key={index}
+              key={pkg._id}
               image={`${IMAGE_BASE}/${pkg.image}`}
               title={pkg.name}
               location={pkg.location || "Destination"}
               rating={pkg.rating || 4.5}
               description={pkg.description}
-              price={`$ ${pkg.price}`}
-              duration={pkg.duration || "0 days"}
-              capacity={pkg.people || "2-4 people"}
               type="package"
               onViewMore={() => handleViewMore(pkg.name)}
             />

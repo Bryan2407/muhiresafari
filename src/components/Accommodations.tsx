@@ -8,12 +8,11 @@ import { toast } from "sonner";
 const API_BASE = "http://localhost:5000/api";
 
 interface Accommodation {
+  _id: string;
   name: string;
   image: string;
-  location: string;
-  rating: number;
-  price: string;
-  people: string;
+  location?: string;
+  rating?: number;
   description?: string;
 }
 
@@ -26,8 +25,8 @@ const Accommodations = () => {
     const loadAccommodations = async () => {
       try {
         const res = await fetch(`${API_BASE}/acomod-package`);
-        const data: Accommodation[] = await res.json();
-        setAccommodations(data);
+        const result = await res.json();
+        setAccommodations(result.data || result);
       } catch (err) {
         console.error("Error loading accommodations:", err);
         toast.error("Could not load accommodations");
@@ -39,8 +38,8 @@ const Accommodations = () => {
     loadAccommodations();
   }, []);
 
-  const handleViewMore = (accommodationTitle: string) => {
-    toast.info(`View more about: ${accommodationTitle}`);
+  const handleViewMore = (packageId: string) => {
+    navigate(`/all-accommodations?package=${packageId}`);
   };
 
   const handleViewAllAccommodations = () => {
@@ -91,16 +90,16 @@ const Accommodations = () => {
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {accommodations.slice(0, 4).map((accommodation, index) => (
+          {accommodations.slice(0, 4).map((accommodation) => (
             <PackageCard 
-              key={index}
-              image={`${API_BASE.replace("/api", "")}/${accommodation.image}`}
+              key={accommodation._id}
+              image={`http://localhost:5000/${accommodation.image}`}
               title={accommodation.name}
               location={accommodation.location || "Location"}
               rating={accommodation.rating || 4.5}
               description={accommodation.description}
               type="accommodation"
-              onViewMore={() => handleViewMore(accommodation.name)}
+              onViewMore={() => handleViewMore(accommodation._id)}
             />
           ))}
         </div>
