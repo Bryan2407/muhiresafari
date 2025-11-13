@@ -14,7 +14,7 @@ const Header = () => {
         <div className="flex justify-between items-center">
           <Link to="/">
             <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent cursor-pointer">
-              Explore the World
+              muhirasafari
             </h1>
           </Link>
           

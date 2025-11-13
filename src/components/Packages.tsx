@@ -39,8 +39,8 @@ const Packages = () => {
     loadPackages();
   }, []);
 
-  const handleViewMore = (packageTitle: string) => {
-    toast.info(`View more about: ${packageTitle}`);
+  const handleViewMore = (packageId: string) => {
+    navigate(`/package/${packageId}`);
   };
 
   const handleViewAllPackages = () => {
@@ -100,7 +100,7 @@ const Packages = () => {
               rating={pkg.rating || 4.5}
               description={pkg.description}
               type="package"
-              onViewMore={() => handleViewMore(pkg.name)}
+              onViewMore={() => handleViewMore(pkg._id)}
             />
           ))}
         </div>
