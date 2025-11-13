@@ -5,6 +5,7 @@ import About from "@/components/About";
 import Packages from "@/components/Packages";
 import Accommodations from "@/components/Accommodations";
 import Features from "@/components/Features";
+import Sponsors from "@/components/Sponsors";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -23,6 +24,7 @@ const Index = () => {
         <Accommodations />
       </div>
       <Features />
+      <Sponsors />
       <div id="contact">
         <Footer />
       </div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
@@ -27,8 +28,8 @@ const AllPackages = () => {
     const fetchPackages = async () => {
       try {
         const response = await fetch("http://localhost:5000/api/packages");
-        const data = await response.json();
-        setPackages(data);
+        const result = await response.json();
+        setPackages(result.data || result);
       } catch (error) {
         console.error("Error fetching packages:", error);
         toast.error("Failed to load packages");
@@ -40,8 +41,10 @@ const AllPackages = () => {
     fetchPackages();
   }, []);
 
+  const navigate = useNavigate();
+
   const handleViewMore = (id: string) => {
-    toast.info(`Viewing details for package ${id}`);
+    navigate(`/package/${id}`);
   };
 
   if (loading) {
@@ -81,7 +84,7 @@ const AllPackages = () => {
             {packages.map((pkg) => (
               <PackageCard
                 key={pkg.id}
-                image={pkg.image}
+                image={`http://localhost:5000/uploads/packages/${pkg.image}`}
                 title={pkg.name}
                 location={pkg.location}
                 rating={pkg.rating}
