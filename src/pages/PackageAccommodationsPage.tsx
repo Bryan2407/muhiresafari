@@ -53,7 +53,7 @@ const PackageAccommodationsPage = () => {
         setAccommodations(filtered);
       } catch (error) {
         console.error("Error fetching data:", error);
-        toast.error("Erro ao carregar dados do pacote");
+        toast.error("Error loading package data");
       } finally {
         setLoading(false);
       }
@@ -85,9 +85,9 @@ const PackageAccommodationsPage = () => {
       <div className="min-h-screen">
         <Header />
         <div className="container mx-auto px-4 py-12 text-center">
-          <h2 className="text-2xl font-bold mb-4">Pacote não encontrado</h2>
+          <h2 className="text-2xl font-bold mb-4">Package not found</h2>
           <Button onClick={() => navigate("/all-packages")}>
-            Voltar para Pacotes
+            Back to Packages
           </Button>
         </div>
         <Footer />
@@ -112,17 +112,17 @@ const PackageAccommodationsPage = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Acomodações Disponíveis
+              Available Accommodations
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Descubra todas as acomodações confortáveis disponíveis neste pacote
+              Discover all the comfortable accommodations available in this package
             </p>
           </div>
 
           {accommodations.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-muted-foreground text-lg">
-                Nenhuma acomodação disponível para este pacote no momento.
+                No accommodations available for this package at the moment.
               </p>
             </div>
           ) : (
@@ -155,7 +155,7 @@ const PackageAccommodationsPage = () => {
                       )}
                       <div className="absolute top-4 left-4 bg-primary/90 backdrop-blur-sm px-3 py-1 rounded-full">
                         <span className="text-white text-xs font-semibold uppercase">
-                          Acomodação
+                          Accommodation
                         </span>
                       </div>
                     </div>
