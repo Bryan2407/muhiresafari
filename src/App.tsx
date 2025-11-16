@@ -10,6 +10,7 @@ import AccommodationPage from "./pages/AccommodationPage";
 import ContactUs from "./pages/ContactUs";
 import AllPackages from "./pages/AllPackages";
 import PackageDetails from "./pages/PackageDetails";
+import PackageAccommodationsPage from "./pages/PackageAccommodationsPage";
 import AllAccommodations from "./pages/AllAccommodations";
 import AccommodationDetails from "./pages/AccommodationDetails";
 import NotFound from "./pages/NotFound";
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/all-packages" element={<AllPackages />} />
           <Route path="/package/:id" element={<PackageDetails />} />
+          <Route path="/package-accommodations/:id" element={<PackageAccommodationsPage />} />
           <Route path="/all-accommodations" element={<AllAccommodations />} />
           <Route path="/accommodation/:id" element={<AccommodationDetails />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

@@ -99,7 +99,7 @@ const Accommodations = () => {
               rating={accommodation.rating || 4.5}
               description={accommodation.description}
               type="accommodation"
-              onViewMore={() => handleViewMore(accommodation._id)}
+              onViewMore={() => navigate(`/package-accommodations/${accommodation._id}`)}
             />
           ))}
         </div>
