@@ -48,7 +48,7 @@ const PackageAccommodationsPage = () => {
         
         // Filter accommodations by package
         const filtered = allAccommodations.filter(
-          (acc: Accommodation) => acc.acomodpackage === id
+          (acc: any) => acc.package?._id === id || acc.acomodpackage === id
         );
         setAccommodations(filtered);
       } catch (error) {
@@ -95,9 +95,9 @@ const PackageAccommodationsPage = () => {
     );
   }
 
-  const bannerImage = packageData.image.startsWith('http') 
+  const bannerImage = packageData.image?.startsWith('http') 
     ? packageData.image 
-    : `http://localhost:5000/${packageData.image.replace(/\\/g, '/')}`;
+    : `http://localhost:5000/${packageData.image?.replace(/\\/g, '/') || ''}`;
 
   return (
     <div className="min-h-screen">
