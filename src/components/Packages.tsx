@@ -40,7 +40,7 @@ const Packages = () => {
   }, []);
 
   const handleViewMore = (packageId: string) => {
-    navigate(`/package-accommodations/${packageId}`);
+    navigate(`/package/${packageId}`);
   };
 
   const handleViewAllPackages = () => {
