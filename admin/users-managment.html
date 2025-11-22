@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management - Muhire Safari</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d5c3e;
+      --primary-light: #1a7d56;
+      --secondary: #d4af37;
+      --dark: #1a2b23;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --gray-light: #e9ecef;
+      --border-radius: 8px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(to bottom, var(--dark), var(--primary));
+      color: white;
+      padding: 24px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .sidebar h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar h2 i {
+      color: var(--secondary);
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      margin-bottom: 4px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-left: 4px solid var(--secondary);
+    }
+
+    .sidebar a i {
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 0;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      background: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .topbar h1 {
+      font-size: 1.5rem;
+      color: var(--dark);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logout-btn {
+      padding: 10px 20px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logout-btn:hover {
+      background-color: var(--primary-light);
+    }
+
+    /* Stats Cards */
+    .stats-cards {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-light);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .stat-card h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .stat-card p {
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    /* User List */
+    #user-list {
+      padding: 0 30px 30px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin: 30px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gray-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .users-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .user-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-light);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .user-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      border-color: var(--primary-light);
+    }
+
+    .user-card img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gray-light);
+    }
+
+    .user-meta {
+      flex: 1;
+    }
+
+    .user-meta h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .user-meta p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-bottom: 3px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge.admin {
+      background-color: rgba(212, 175, 55, 0.1);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    .badge:not(.admin) {
+      background-color: rgba(13, 92, 62, 0.1);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal.hidden {
+      display: none;
+    }
+
+    .modal-body {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 30px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: var(--transition);
+    }
+
+    .close:hover {
+      color: var(--dark);
+    }
+
+    .modal-body h2 {
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .avatar-wrap {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .avatar-wrap img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gray-light);
+      margin-bottom: 10px;
+    }
+
+    .file-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--gray-light);
+      color: var(--dark);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .file-btn:hover {
+      background: #dee2e6;
+    }
+
+    .file-btn input {
+      display: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--gray-light);
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 92, 62, 0.1);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .form-actions button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .save {
+      background: var(--primary);
+      color: white;
+    }
+
+    .save:hover {
+      background: var(--primary-light);
+    }
+
+    .danger {
+      background: #dc3545;
+      color: white;
+    }
+
+    .danger:hover {
+      background: #c82333;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 80px;
+      }
+      
+      .sidebar h2 span, .sidebar a span {
+        display: none;
+      }
+      
+      .sidebar a {
+        justify-content: center;
+        padding: 12px;
+      }
+      
+      .sidebar-header {
+        padding: 0 12px 24px;
+        text-align: center;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+      }
+      
+      .sidebar ul {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+      
+      .sidebar li {
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+      
+      .sidebar a {
+        padding: 12px 16px;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+      }
+      
+      .sidebar a:hover, .sidebar a.active {
+        border-left: none;
+        border-bottom: 4px solid var(--secondary);
+      }
+      
+      .topbar {
+        padding: 15px 20px;
+      }
+      
+      .stats-cards, #user-list {
+        padding: 20px;
+      }
+      
+      .users-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-cards {
+        grid-template-columns: 1fr;
+      }
+      
+      .user-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .modal-body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-globe-africa"></i> <span>Muhire Safari</span></h2>
+    </div>
+    <ul>
+      <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> <span>Dashboard</span></a></li>
+      <li><a href="users-managment.html" class="active"><i class="fas fa-users"></i> <span>User Management</span></a></li>
+      <li><a href="media.html"><i class="fas fa-photo-video"></i> <span>Media</span></a></li>
+      <li><a href="#"><i class="fas fa-hotel"></i> <span>Hotels</span></a></li>
+      <li><a href="#"><i class="fas fa-plane"></i> <span>Flights</span></a></li>
+      <li><a href="#"><i class="fas fa-images"></i> <span>Gallery</span></a></li>
+      <li><a href="#"><i class="fas fa-blog"></i> <span>Blog</span></a></li>
+      <li><a href="#"><i class="fas fa-calendar-check"></i> <span>Bookings</span></a></li>
+      <li><a href="#"><i class="fas fa-credit-card"></i> <span>Payments</span></a></li>
+      <li><a href="#"><i class="fas fa-map-marker-alt"></i> <span>Site Visits</span></a></li>
+      <li><a href="#"><i class="fas fa-chart-line"></i> <span>Revenue</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h1><i class="fas fa-users"></i> User Management</h1>
+      <button class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </header>
+
+    <!-- 🔹 Cards grandes -->
+    <section class="stats-cards">
+      <div class="stat-card">
+        <h2 id="totalUsers">0</h2>
+        <p>Usuários</p>
+      </div>
+      <div class="stat-card">
+        <h2 id="totalAdmins">0</h2>
+        <p>Admins</p>
+      </div>
+      <div class="stat-card">
+        <h2 id="totalVisits">0</h2>
+        <p>Visitas</p>
+      </div>
+      <div class="stat-card">
+        <h2 id="totalReservations">0</h2>
+        <p>Reservas</p>
+      </div>
+    </section>
+
+    <!-- 🔹 Lista de usuários -->
+    <section id="user-list">
+      <p>Carregando usuários...</p>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="userModal" class="modal hidden">
+    <div class="modal-body">
+      <button class="close" id="closeModal"><i class="fas fa-times"></i></button>
+      <h2><i class="fas fa-edit"></i> Editar Usuário</h2>
+      <form id="editUserForm">
+        <div class="avatar-wrap">
+          <img id="modalAvatar" src="" alt="Avatar"/>
+          <label class="file-btn">
+            <i class="fas fa-camera"></i> Trocar foto
+            <input type="file" id="modalImage" accept="image/*"/>
+          </label>
+        </div>
+        <div class="grid">
+          <label>Nome<input type="text" id="modalName" required></label>
+          <label>Email<input type="email" id="modalEmail" required></label>
+          <label>Telefone<input type="text" id="modalPhone"></label>
+          <label>Papel
+            <select id="modalRole">
+              <option value="user">Usuário</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="save"><i class="fas fa-save"></i> Salvar</button>
+          <button type="button" class="danger" id="deleteUser"><i class="fas fa-trash"></i> Excluir</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+const API="http://localhost:5000/api";
+const token=localStorage.getItem("adminToken");
+if(!token)window.location.href="index.html";
+
+const userList=document.getElementById("user-list");
+const modal=document.getElementById("userModal");
+const closeModalBtn=document.getElementById("closeModal");
+const modalAvatar=document.getElementById("modalAvatar");
+const modalName=document.getElementById("modalName");
+const modalEmail=document.getElementById("modalEmail");
+const modalPhone=document.getElementById("modalPhone");
+const modalRole=document.getElementById("modalRole");
+const modalImage=document.getElementById("modalImage");
+const deleteBtn=document.getElementById("deleteUser");
+let currentId=null,newImage=null;
+
+/* 🔹 Buscar usuários */
+async function fetchUsers(){
+  try{
+    const res=await fetch(API+"/dashboard/users",{headers:{Authorization:"Bearer "+token}});
+    if(res.status===401){alert("Sessão expirada");localStorage.removeItem("adminToken");return window.location.href="index.html";}
+    const users=await res.json();
+    renderUsers(users);
+  }catch(e){userList.innerHTML="<p style='color:red'>Erro ao carregar</p>";}
+}
+
+/* 🔹 Buscar estatísticas */
+async function fetchStats(){
+  try{
+    const res=await fetch(API+"/dashboard/stats",{headers:{Authorization:"Bearer "+token}});
+    if(!res.ok)return;
+    const data=await res.json();
+
+    document.getElementById("totalUsers").textContent = data.clients || 0;
+    document.getElementById("totalAdmins").textContent = data.admins || 0;
+    document.getElementById("totalReservations").textContent = data.reservations || 0;
+    document.getElementById("totalVisits").textContent = data.visits?.reduce((a,v)=>a+v.count,0) || 0;
+  }catch(e){console.error("Erro stats",e);}
+}
+
+/* 🔹 Renderizar usuários */
+function renderUsers(users){
+  userList.innerHTML="";
+  if(!users.length)return userList.innerHTML="<p>Nenhum usuário</p>";
+
+  const admins=users.filter(u=>u.role==="admin");
+  const normals=users.filter(u=>u.role!=="admin");
+
+  if(admins.length){
+    const adminTitle=document.createElement("div");
+    adminTitle.className="section-title";
+    adminTitle.innerHTML = '<i class="fas fa-user-shield"></i> Administradores';
+    userList.appendChild(adminTitle);
+    
+    const adminGrid = document.createElement("div");
+    adminGrid.className = "users-grid";
+    admins.forEach(u=>createUserCard(u, adminGrid, true));
+    userList.appendChild(adminGrid);
+  }
+  
+  if(normals.length){
+    const userTitle=document.createElement("div");
+    userTitle.className="section-title";
+    userTitle.innerHTML = '<i class="fas fa-users"></i> Usuários';
+    userList.appendChild(userTitle);
+    
+    const userGrid = document.createElement("div");
+    userGrid.className = "users-grid";
+    normals.forEach(u=>createUserCard(u, userGrid, false));
+    userList.appendChild(userGrid);
+  }
+}
+
+function createUserCard(u, container, isAdmin){
+  const card=document.createElement("div");
+  card.className="user-card";
+  card.innerHTML=`
+    <img src="${resolveAvatar(u.profileImage)}">
+    <div class="user-meta">
+      <h3>${u.fullName||"Sem nome"}</h3>
+      <p><i class="fas fa-envelope"></i> ${u.email}</p>
+      <p><i class="fas fa-phone"></i> ${u.phone||"-"}</p>
+    </div>
+    <span class="badge ${isAdmin?"admin":""}">${u.role||"user"}</span>
+  `;
+  card.onclick=()=>openModal(u);
+  container.appendChild(card);
+}
+
+function resolveAvatar(path){
+  if(!path||path==="default.png")return API.replace("/api","")+"/uploads/default.png";
+  if(path.startsWith("http"))return path;
+  return API.replace("/api","")+"/"+path;
+}
+
+function openModal(u){
+  currentId=u._id;newImage=null;
+  modalAvatar.src=resolveAvatar(u.profileImage);
+  modalName.value=u.fullName||"";modalEmail.value=u.email||"";modalPhone.value=u.phone||"";modalRole.value=u.role||"user";
+  modal.classList.remove("hidden");
+}
+closeModalBtn.onclick=()=>modal.classList.add("hidden");
+modal.onclick=e=>{if(e.target===modal)modal.classList.add("hidden")};
+modalImage.onchange=e=>{const f=e.target.files[0];if(f){newImage=f;modalAvatar.src=URL.createObjectURL(f)}};
+
+document.getElementById("editUserForm").onsubmit=async e=>{
+  e.preventDefault();if(!currentId)return;
+  const fd=new FormData();
+  fd.append("fullName",modalName.value.trim());
+  fd.append("email",modalEmail.value.trim());
+  fd.append("phone",modalPhone.value.trim());
+  fd.append("role",modalRole.value);
+  if(newImage)fd.append("profileImage",newImage);
+  const res=await fetch(API+"/users/"+currentId,{method:"PUT",headers:{Authorization:"Bearer "+token},body:fd});
+  if(res.ok){modal.classList.add("hidden");fetchUsers();fetchStats();}else alert("Erro ao salvar");
+};
+deleteBtn.onclick=async()=>{
+  if(!currentId)return;
+  if(!confirm("Excluir este usuário?"))return;
+  const res=await fetch(API+"/users/"+currentId,{method:"DELETE",headers:{Authorization:"Bearer "+token}});
+  if(res.ok){modal.classList.add("hidden");fetchUsers();fetchStats();}else alert("Erro ao excluir");
+};
+document.querySelector(".logout-btn").onclick=()=>{localStorage.removeItem("adminToken");window.location.href="index.html"};
+
+fetchUsers();
+fetchStats();
+  </script>
+</body>
+</html>

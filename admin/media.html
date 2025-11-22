@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌍 Admin Uploads - Muhire Safari</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d5c3e;
+      --primary-light: #1a7d56;
+      --secondary: #d4af37;
+      --dark: #1a2b23;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --gray-light: #e9ecef;
+      --border-radius: 8px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(to bottom, var(--dark), var(--primary));
+      color: white;
+      padding: 24px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .sidebar-header {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .sidebar h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar h2 i {
+      color: var(--secondary);
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      margin-bottom: 4px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-left: 4px solid var(--secondary);
+    }
+
+    .sidebar a i {
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--gray-light);
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+      border-color: var(--primary-light);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--border-radius);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .modal-header {
+      padding: 20px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      color: var(--dark);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .close {
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: var(--transition);
+    }
+
+    .close:hover {
+      color: var(--dark);
+    }
+
+    .modal-body {
+      padding: 0 24px 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--gray-light);
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 92, 62, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .file-input-wrapper input[type=file] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .file-input-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background-color: var(--gray-light);
+      border: 1px dashed var(--gray);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .file-input-label:hover {
+      background-color: #e2e6ea;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-light);
+    }
+
+    .btn:disabled {
+      background-color: var(--gray);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Loading states */
+    .loading {
+      color: var(--gray);
+      font-style: italic;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Error states */
+    .error-message {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-control.error {
+      border-color: #dc3545;
+    }
+
+    /* Success states */
+    .success-message {
+      color: #28a745;
+      font-size: 0.875rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 80px;
+      }
+      
+      .sidebar h2 span, .sidebar a span {
+        display: none;
+      }
+      
+      .sidebar a {
+        justify-content: center;
+        padding: 12px;
+      }
+      
+      .sidebar-header {
+        padding: 0 12px 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+      }
+      
+      .sidebar ul {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+      
+      .sidebar li {
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+      
+      .sidebar a {
+        padding: 12px 16px;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+      }
+      
+      .sidebar a:hover, .sidebar a.active {
+        border-left: none;
+        border-bottom: 4px solid var(--secondary);
+      }
+      
+      .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-globe-africa"></i> <span>Muhire Safari</span></h2>
+    </div>
+    <ul>
+      <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> <span>Dashboard</span></a></li>
+      <li><a href="users-managment.html"><i class="fas fa-users"></i> <span>User Management</span></a></li>
+      <li><a href="media.html" class="active"><i class="fas fa-photo-video"></i> <span>Media</span></a></li>
+      <li><a href="#"><i class="fas fa-hotel"></i> <span>Hotels</span></a></li>
+      <li><a href="#"><i class="fas fa-plane"></i> <span>Flights</span></a></li>
+      <li><a href="#"><i class="fas fa-images"></i> <span>Gallery</span></a></li>
+      <li><a href="#"><i class="fas fa-blog"></i> <span>Blog</span></a></li>
+      <li><a href="#"><i class="fas fa-calendar-check"></i> <span>Bookings</span></a></li>
+      <li><a href="#"><i class="fas fa-credit-card"></i> <span>Payments</span></a></li>
+      <li><a href="#"><i class="fas fa-map-marker-alt"></i> <span>Site Visits</span></a></li>
+      <li><a href="#"><i class="fas fa-chart-line"></i> <span>Revenue</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="header">
+      <h1>Content Management</h1>
+      <div class="user-info">
+        <div class="user-avatar">AJ</div>
+        <div>
+          <div style="font-weight: 600;">Admin User</div>
+          <div style="font-size: 0.8rem; color: var(--gray);">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card" data-modal="bannerModal">
+        <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Banner</h3>
+        <p>Upload promotional banners for the homepage</p>
+      </div>
+      <div class="card" data-modal="packageModal">
+        <div class="card-icon"><i class="fas fa-box"></i></div>
+        <h3>Packages</h3>
+        <p>Create and manage travel packages</p>
+      </div>
+      <div class="card" data-modal="destinationModal">
+        <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h3>Destinations</h3>
+        <p>Add new travel destinations</p>
+      </div>
+      <div class="card" data-modal="acomodPackageModal">
+        <div class="card-icon"><i class="fas fa-tags"></i></div>
+        <h3>Accommodation Packages</h3>
+        <p>Manage accommodation package types</p>
+      </div>
+      <div class="card" data-modal="acomodationModal">
+        <div class="card-icon"><i class="fas fa-hotel"></i></div>
+        <h3>Accommodation</h3>
+        <p>Add hotels and lodging options</p>
+      </div>
+      <div class="card" data-modal="blogModal">
+        <div class="card-icon"><i class="fas fa-blog"></i></div>
+        <h3>Blog</h3>
+        <p>Create and publish blog posts</p>
+      </div>
+      <div class="card" data-modal="galleryModal">
+        <div class="card-icon"><i class="fas fa-images"></i></div>
+        <h3>Gallery</h3>
+        <p>Upload images to the gallery</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <div id="acomodPackageModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-tags"></i> New Accommodation Package</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="acomodPackageName">Package Name *</label>
+          <input type="text" id="acomodPackageName" class="form-control" placeholder="Enter package name" required>
+          <div class="error-message" id="acomodPackageNameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="acomodPackageDesc">Short Description *</label>
+          <textarea id="acomodPackageDesc" class="form-control" rows="3" placeholder="Enter package description" required></textarea>
+          <div class="error-message" id="acomodPackageDescError"></div>
+        </div>
+        <div class="form-group">
+          <label>Package Image *</label>
+          <div class="file-input-wrapper">
+            <div class="file-input-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose image file</span>
+            </div>
+            <input type="file" id="acomodPackageImage" accept="image/*" required>
+          </div>
+          <div class="error-message" id="acomodPackageImageError"></div>
+        </div>
+        <button class="btn btn-block" id="saveAcomodPackage"><i class="fas fa-save"></i> Save Accommodation Package</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="acomodationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-hotel"></i> New Accommodation</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="accomName">Accommodation Name *</label>
+          <input type="text" id="accomName" class="form-control" placeholder="Enter accommodation name" required>
+          <div class="error-message" id="accomNameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="accomPackage">Package Type *</label>
+          <select id="accomPackage" class="form-control" required>
+            <option disabled selected>Loading packages...</option>
+          </select>
+          <div class="error-message" id="accomPackageError"></div>
+        </div>
+        <div class="form-group">
+          <label for="accomDesc">Description *</label>
+          <textarea id="accomDesc" class="form-control" rows="4" placeholder="Enter accommodation description" required></textarea>
+          <div class="error-message" id="accomDescError"></div>
+        </div>
+        <div class="form-group">
+          <label for="accomPrice">Price *</label>
+          <input type="number" id="accomPrice" class="form-control" placeholder="Enter price" min="0" step="0.01" required>
+          <div class="error-message" id="accomPriceError"></div>
+        </div>
+        <div class="form-group">
+          <label>Accommodation Images *</label>
+          <div class="file-input-wrapper">
+            <div class="file-input-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose image files (multiple)</span>
+            </div>
+            <input type="file" id="accomImages" accept="image/*" multiple required>
+          </div>
+          <div class="error-message" id="accomImagesError"></div>
+        </div>
+        <button class="btn btn-block" id="saveAcomodation"><i class="fas fa-save"></i> Save Accommodation</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="bannerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-bullhorn"></i> New Banner</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="bannerText">Attractive Text *</label>
+          <input type="text" id="bannerText" class="form-control" placeholder="Enter attractive text" required>
+          <div class="error-message" id="bannerTextError"></div>
+        </div>
+        <div class="form-group">
+          <label for="bannerSlogan">Slogan *</label>
+          <input type="text" id="bannerSlogan" class="form-control" placeholder="Enter slogan" required>
+          <div class="error-message" id="bannerSloganError"></div>
+        </div>
+        <div class="form-group">
+          <label for="bannerLink">Link (optional)</label>
+          <input type="url" id="bannerLink" class="form-control" placeholder="Enter link URL">
+          <div class="error-message" id="bannerLinkError"></div>
+        </div>
+        <div class="form-group">
+          <label>Banner Image *</label>
+          <div class="file-input-wrapper">
+            <div class="file-input-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose image file</span>
+            </div>
+            <input type="file" id="bannerImage" accept="image/*" required>
+          </div>
+          <div class="error-message" id="bannerImageError"></div>
+        </div>
+        <div class="form-group">
+          <label>Banner Video (optional)</label>
+          <div class="file-input-wrapper">
+            <div class="file-input-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose video file</span>
+            </div>
+            <input type="file" id="bannerVideo" accept="video/*">
+          </div>
+          <div class="error-message" id="bannerVideoError"></div>
+        </div>
+        <button class="btn btn-block" id="saveBanner"><i class="fas fa-save"></i> Save Banner</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="packageModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-box"></i> New Package</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="packageName">Package Name *</label>
+          <input type="text" id="packageName" class="form-control" placeholder="Enter package name" required>
+          <div class="error-message" id="packageNameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="packageDesc">Description *</label>
+          <textarea id="packageDesc" class="form-control" rows="3" placeholder="Enter package description" required></textarea>
+          <div class="error-message" id="packageDescError"></div>
+        </div>
+        <div class="form-group">
+          <label>Package Image *</label>
+          <div class="file-input-wrapper">
+            <div class="file-input-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose image file</span>
+            </div>
+            <input type="file" id="packageImage" accept="image/*" required>
+          </div>
+          <div class="error-message" id="packageImageError"></div>
+        </div>
+        <button class="btn btn-block" id="savePackage"><i class="fas fa-save"></i> Save Package</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="destinationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-map-marker-alt"></i> New Destination</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="destName">Destination Name *</label>
+          <input type="text" id="destName" class="form-control" placeholder="Enter destination name" required>
+          <div class="error-message" id="destNameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="destPackage">Package *</label>
+          <select id="destPackage" class="form-control" required>
+            <option disabled selected>Select a package</option>
+          </select>
+          <div class="error-message" id="destPackageError"></div>
+        </div>
+        <div class="form-group">
+          <label for="destDesc">Description *</label>
+          <textarea id="destDesc" class="form-control" rows="3" placeholder="Enter destination description" required></textarea>
+          <div class="error-message" id="destDescError"></div>
+        </div>
+        <div class="form-group">
+          <label for="destDays">Number of Days *</label>
+          <input type="number" id="destDays" class="form-control" placeholder="Enter number of days" min="1" required>
+          <div class="error-message" id="destDaysError"></div>
+        </div>
+        <div class="form-group">
+          <label for="destSchedule">Daily Schedule *</label>
+          <textarea id="destSchedule" class="form-control" rows="4" placeholder="Enter daily schedule details" required></textarea>
+          <div class="error-message" id="destScheduleError"></div>
+        </div>
+        <div class="form-group">
+          <label for="destPrice">Price *</label>
+          <input type="number" id="destPrice" class="form-control" placeholder="Enter price" min="0" step="0.01" required>
+          <div class="error-message" id="destPriceError"></div>
+        </div>
+        <div class="form-group">
+          <label>Destination Image *</label>
+          <div class="file-input-wrapper">
+            <div class="file-input-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose image file</span>
+            </div>
+            <input type="file" id="destImage" accept="image/*" required>
+          </div>
+          <div class="error-message" id="destImageError"></div>
+        </div>
+        <button class="btn btn-block" id="saveDestination"><i class="fas fa-save"></i> Save Destination</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="blogModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-blog"></i> New Blog Post</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="blogTitle">Title *</label>
+          <input type="text" id="blogTitle" class="form-control" placeholder="Enter blog post title" required>
+          <div class="error-message" id="blogTitleError"></div>
+        </div>
+        <div class="form-group">
+          <label for="blogText">Content *</label>
+          <textarea id="blogText" class="form-control" rows="4" placeholder="Enter blog post content" required></textarea>
+          <div class="error-message" id="blogTextError"></div>
+        </div>
+        <div class="form-group">
+          <label>Media Files</label>
+          <div class="file-input-wrapper">
+            <div class="file-input-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose image or video files (multiple)</span>
+            </div>
+            <input type="file" id="blogMedia" accept="image/*,video/*" multiple>
+          </div>
+          <div class="error-message" id="blogMediaError"></div>
+        </div>
+        <div class="form-group">
+          <label for="blogLocation">Location</label>
+          <input type="text" id="blogLocation" class="form-control" placeholder="Enter location">
+          <div class="error-message" id="blogLocationError"></div>
+        </div>
+        <button class="btn btn-block" id="saveBlog"><i class="fas fa-save"></i> Save Post</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="galleryModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-images"></i> New Gallery Images</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Gallery Images *</label>
+          <div class="file-input-wrapper">
+            <div class="file-input-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose image files (multiple)</span>
+            </div>
+            <input type="file" id="galleryImages" accept="image/*" multiple required>
+          </div>
+          <div class="error-message" id="galleryImagesError"></div>
+        </div>
+        <button class="btn btn-block" id="saveGallery"><i class="fas fa-save"></i> Save Photos</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+const API_URL = "http://localhost:5000/api";
+
+// Token de autenticação
+const getAuthToken = () => {
+  return localStorage.getItem("adminToken") || "";
+};
+
+// Headers padrão para requisições
+const getHeaders = () => {
+  const headers = {
+    'Authorization': `Bearer ${getAuthToken()}`
+  };
+  return headers;
+};
+
+// Verificar autenticação
+const checkAuth = () => {
+  const token = getAuthToken();
+  if (!token) {
+    window.location.href = "index.html";
+    return false;
+  }
+  return true;
+};
+
+// Verificar se o usuário está autenticado ao carregar a página
+if (!checkAuth()) {
+  alert("Sessão expirada. Por favor, faça login novamente.");
+}
+
+// --- Validação de formulários ---
+const validateField = (field, errorElement) => {
+  const value = field.value.trim();
+  const isRequired = field.hasAttribute('required');
+  
+  if (isRequired && !value) {
+    showError(errorElement, "Este campo é obrigatório");
+    return false;
+  }
+  
+  if (field.type === 'email' && value && !isValidEmail(value)) {
+    showError(errorElement, "Por favor, insira um email válido");
+    return false;
+  }
+  
+  if (field.type === 'url' && value && !isValidUrl(value)) {
+    showError(errorElement, "Por favor, insira uma URL válida");
+    return false;
+  }
+  
+  if (field.type === 'number' && value) {
+    const min = field.getAttribute('min');
+    const max = field.getAttribute('max');
+    
+    if (min && parseFloat(value) < parseFloat(min)) {
+      showError(errorElement, `O valor deve ser maior ou igual a ${min}`);
+      return false;
+    }
+    
+    if (max && parseFloat(value) > parseFloat(max)) {
+      showError(errorElement, `O valor deve ser menor ou igual a ${max}`);
+      return false;
+    }
+  }
+  
+  hideError(errorElement);
+  return true;
+};
+
+const isValidEmail = (email) => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+};
+
+const isValidUrl = (url) => {
+  try {
+    new URL(url);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const showError = (errorElement, message) => {
+  errorElement.textContent = message;
+  errorElement.style.display = 'block';
+  errorElement.previousElementSibling.classList.add('error');
+};
+
+const hideError = (errorElement) => {
+  errorElement.style.display = 'none';
+  if (errorElement.previousElementSibling) {
+    errorElement.previousElementSibling.classList.remove('error');
+  }
+};
+
+// Validação de arquivos
+const validateFile = (fileInput, errorElement, allowedTypes = [], maxSize = 10 * 1024 * 1024) => {
+  const files = fileInput.files;
+  const isRequired = fileInput.hasAttribute('required');
+  
+  if (isRequired && files.length === 0) {
+    showError(errorElement, "Este arquivo é obrigatório");
+    return false;
+  }
+  
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    
+    // Verificar tipo
+    if (allowedTypes.length > 0 && !allowedTypes.some(type => file.type.startsWith(type))) {
+      showError(errorElement, `Tipo de arquivo não permitido. Tipos aceitos: ${allowedTypes.join(', ')}`);
+      return false;
+    }
+    
+    // Verificar tamanho
+    if (file.size > maxSize) {
+      showError(errorElement, `Arquivo muito grande. Tamanho máximo: ${maxSize / (1024 * 1024)}MB`);
+      return false;
+    }
+  }
+  
+  hideError(errorElement);
+  return true;
+};
+
+// Resetar formulário
+const resetForm = (modal) => {
+  const form = modal.querySelector('form');
+  if (form) {
+    form.reset();
+  }
+  
+  // Limpar erros
+  modal.querySelectorAll('.error-message').forEach(error => {
+    error.style.display = 'none';
+  });
+  
+  modal.querySelectorAll('.form-control').forEach(field => {
+    field.classList.remove('error');
+  });
+};
+
+// Tratamento de erro de autenticação
+const handleAuthError = () => {
+  localStorage.removeItem("adminToken");
+  window.location.href = "index.html";
+};
+
+// Debug helper
+const debugFormData = (formData) => {
+  console.log('📦 FormData contents:');
+  for (let [key, value] of formData.entries()) {
+    console.log(`  ${key}:`, value);
+  }
+};
+
+// --- Abrir modais ---
+document.querySelectorAll(".card").forEach(card => {
+  card.addEventListener("click", async () => {
+    if (!checkAuth()) return;
+    
+    const modal = document.getElementById(card.dataset.modal);
+    if (!modal) return;
+    
+    // Resetar formulário ao abrir modal
+    resetForm(modal);
+    
+    modal.style.display = "flex";
+
+    // Carregar pacotes para Destination
+    if (card.dataset.modal === "destinationModal") {
+      const select = document.getElementById("destPackage");
+      select.innerHTML = "<option disabled>Loading packages...</option>";
+      select.disabled = true;
+      
+      try {
+        const res = await fetch(`${API_URL}/packages`, {
+          headers: getHeaders()
+        });
+        
+        if (!res.ok) {
+          if (res.status === 401) {
+            handleAuthError();
+            return;
+          }
+          throw new Error('Failed to fetch packages');
+        }
+        
+        const packages = await res.json();
+        
+        if (Array.isArray(packages) && packages.length > 0) {
+          select.innerHTML = '<option disabled selected>Select a package</option>' + 
+            packages.map(p => `<option value="${p._id}">${p.name}</option>`).join("");
+        } else {
+          select.innerHTML = "<option disabled>No packages available</option>";
+        }
+      } catch (error) {
+        console.error("Error loading packages:", error);
+        select.innerHTML = "<option disabled>Error loading packages</option>";
+      } finally {
+        select.disabled = false;
+      }
+    }
+
+    // Carregar accommodation packages para Acomodation
+    if (card.dataset.modal === "acomodationModal") {
+      const select = document.getElementById("accomPackage");
+      select.innerHTML = "<option disabled>Loading packages...</option>";
+      select.disabled = true;
+      
+      try {
+        const res = await fetch(`${API_URL}/acomod-packages`, {
+          headers: getHeaders()
+        });
+        
+        if (!res.ok) {
+          if (res.status === 401) {
+            handleAuthError();
+            return;
+          }
+          throw new Error('Failed to fetch accommodation packages');
+        }
+        
+        const packages = await res.json();
+        
+        if (Array.isArray(packages) && packages.length > 0) {
+          select.innerHTML = '<option disabled selected>Select a package</option>' + 
+            packages.map(p => `<option value="${p._id}">${p.name}</option>`).join("");
+        } else {
+          select.innerHTML = "<option disabled>No packages available</option>";
+        }
+      } catch (error) {
+        console.error("Error loading accommodation packages:", error);
+        select.innerHTML = "<option disabled>Error loading packages</option>";
+      } finally {
+        select.disabled = false;
+      }
+    }
+  });
+});
+
+// Fechar modais
+document.querySelectorAll(".close").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const modal = btn.closest(".modal");
+    modal.style.display = "none";
+    resetForm(modal);
+  });
+});
+
+window.addEventListener("click", e => {
+  if (e.target.classList.contains("modal")) {
+    e.target.style.display = "none";
+    resetForm(e.target);
+  }
+});
+
+// Mostrar nome do arquivo selecionado
+document.querySelectorAll('input[type="file"]').forEach(input => {
+  input.addEventListener('change', function() {
+    const label = this.previousElementSibling;
+    const files = this.files;
+    
+    if (files.length > 0) {
+      if (files.length === 1) {
+        label.innerHTML = `<i class="fas fa-file"></i> <span>${files[0].name}</span>`;
+      } else {
+        label.innerHTML = `<i class="fas fa-files"></i> <span>${files.length} arquivos selecionados</span>`;
+      }
+    } else {
+      label.innerHTML = `<i class="fas fa-cloud-upload-alt"></i> <span>${label.querySelector('span').textContent}</span>`;
+    }
+  });
+});
+
+// Funções de salvamento para cada modal
+document.getElementById('saveAcomodPackage')?.addEventListener('click', async function() {
+  const name = document.getElementById('acomodPackageName');
+  const desc = document.getElementById('acomodPackageDesc');
+  const image = document.getElementById('acomodPackageImage');
+  
+  const nameError = document.getElementById('acomodPackageNameError');
+  const descError = document.getElementById('acomodPackageDescError');
+  const imageError = document.getElementById('acomodPackageImageError');
+  
+  // Validar campos
+  const isNameValid = validateField(name, nameError);
+  const isDescValid = validateField(desc, descError);
+  const isImageValid = validateFile(image, imageError, ['image/']);
+  
+  if (!isNameValid || !isDescValid || !isImageValid) return;
+  
+  // Criar FormData
+  const formData = new FormData();
+  formData.append('name', name.value);
+  formData.append('description', desc.value);
+  formData.append('image', image.files[0]);
+  
+  try {
+    this.innerHTML = '<div class="loading-spinner"></div> Salvando...';
+    this.disabled = true;
+    
+    const res = await fetch(`${API_URL}/acomod-packages`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: formData
+    });
+    
+    if (!res.ok) {
+      if (res.status === 401) {
+        handleAuthError();
+        return;
+      }
+      throw new Error('Failed to save accommodation package');
+    }
+    
+    const result = await res.json();
+    alert('Accommodation package saved successfully!');
+    document.getElementById('acomodPackageModal').style.display = 'none';
+    resetForm(document.getElementById('acomodPackageModal'));
+    
+  } catch (error) {
+    console.error('Error saving accommodation package:', error);
+    alert('Error saving accommodation package. Please try again.');
+  } finally {
+    this.innerHTML = '<i class="fas fa-save"></i> Save Accommodation Package';
+    this.disabled = false;
+  }
+});
+
+// Função genérica para salvar dados
+const saveData = async (endpoint, formData, button, modalId) => {
+  try {
+    button.innerHTML = '<div class="loading-spinner"></div> Salvando...';
+    button.disabled = true;
+    
+    const res = await fetch(`${API_URL}${endpoint}`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: formData
+    });
+    
+    if (!res.ok) {
+      if (res.status === 401) {
+        handleAuthError();
+        return;
+      }
+      throw new Error(`Failed to save data to ${endpoint}`);
+    }
+    
+    const result = await res.json();
+    alert('Data saved successfully!');
+    document.getElementById(modalId).style.display = 'none';
+    resetForm(document.getElementById(modalId));
+    
+  } catch (error) {
+    console.error(`Error saving to ${endpoint}:`, error);
+    alert('Error saving data. Please try again.');
+  } finally {
+    button.innerHTML = '<i class="fas fa-save"></i> ' + button.textContent.replace('Salvando...', '').trim();
+    button.disabled = false;
+  }
+};
+
+// Configurar outros botões de salvamento
+document.getElementById('saveAcomodation')?.addEventListener('click', async function() {
+  const name = document.getElementById('accomName');
+  const package = document.getElementById('accomPackage');
+  const desc = document.getElementById('accomDesc');
+  const price = document.getElementById('accomPrice');
+  const images = document.getElementById('accomImages');
+  
+  // Validar campos
+  const isNameValid = validateField(name, document.getElementById('accomNameError'));
+  const isPackageValid = validateField(package, document.getElementById('accomPackageError'));
+  const isDescValid = validateField(desc, document.getElementById('accomDescError'));
+  const isPriceValid = validateField(price, document.getElementById('accomPriceError'));
+  const isImagesValid = validateFile(images, document.getElementById('accomImagesError'), ['image/']);
+  
+  if (!isNameValid || !isPackageValid || !isDescValid || !isPriceValid || !isImagesValid) return;
+  
+  const formData = new FormData();
+  formData.append('name', name.value);
+  formData.append('package', package.value);
+  formData.append('description', desc.value);
+  formData.append('price', price.value);
+  
+  // Adicionar múltiplas imagens
+  for (let i = 0; i < images.files.length; i++) {
+    formData.append('images', images.files[i]);
+  }
+  
+  await saveData('/acomodations', formData, this, 'acomodationModal');
+});
+
+document.getElementById('saveBanner')?.addEventListener('click', async function() {
+  const text = document.getElementById('bannerText');
+  const slogan = document.getElementById('bannerSlogan');
+  const link = document.getElementById('bannerLink');
+  const image = document.getElementById('bannerImage');
+  const video = document.getElementById('bannerVideo');
+  
+  // Validar campos obrigatórios
+  const isTextValid = validateField(text, document.getElementById('bannerTextError'));
+  const isSloganValid = validateField(slogan, document.getElementById('bannerSloganError'));
+  const isImageValid = validateFile(image, document.getElementById('bannerImageError'), ['image/']);
+  
+  if (!isTextValid || !isSloganValid || !isImageValid) return;
+  
+  const formData = new FormData();
+  formData.append('text', text.value);
+  formData.append('slogan', slogan.value);
+  if (link.value) formData.append('link', link.value);
+  formData.append('image', image.files[0]);
+  if (video.files.length > 0) formData.append('video', video.files[0]);
+  
+  await saveData('/banners', formData, this, 'bannerModal');
+});
+
+document.getElementById('savePackage')?.addEventListener('click', async function() {
+  const name = document.getElementById('packageName');
+  const desc = document.getElementById('packageDesc');
+  const image = document.getElementById('packageImage');
+  
+  const isNameValid = validateField(name, document.getElementById('packageNameError'));
+  const isDescValid = validateField(desc, document.getElementById('packageDescError'));
+  const isImageValid = validateFile(image, document.getElementById('packageImageError'), ['image/']);
+  
+  if (!isNameValid || !isDescValid || !isImageValid) return;
+  
+  const formData = new FormData();
+  formData.append('name', name.value);
+  formData.append('description', desc.value);
+  formData.append('image', image.files[0]);
+  
+  await saveData('/packages', formData, this, 'packageModal');
+});
+
+// CORREÇÃO DO DESTINATION - FUNÇÃO COMPLETA CORRIGIDA
+document.getElementById('saveDestination')?.addEventListener('click', async function() {
+  const name = document.getElementById('destName');
+  const package = document.getElementById('destPackage');
+  const desc = document.getElementById('destDesc');
+  const days = document.getElementById('destDays');
+  const schedule = document.getElementById('destSchedule');
+  const price = document.getElementById('destPrice');
+  const image = document.getElementById('destImage');
+  
+  // Validar campos
+  const isNameValid = validateField(name, document.getElementById('destNameError'));
+  const isPackageValid = validateField(package, document.getElementById('destPackageError'));
+  const isDescValid = validateField(desc, document.getElementById('destDescError'));
+  const isDaysValid = validateField(days, document.getElementById('destDaysError'));
+  const isScheduleValid = validateField(schedule, document.getElementById('destScheduleError'));
+  const isPriceValid = validateField(price, document.getElementById('destPriceError'));
+  const isImageValid = validateFile(image, document.getElementById('destImageError'), ['image/']);
+  
+  if (!isNameValid || !isPackageValid || !isDescValid || !isDaysValid || !isScheduleValid || !isPriceValid || !isImageValid) return;
+  
+  const formData = new FormData();
+  formData.append('name', name.value);
+  formData.append('packageId', package.value); // CORREÇÃO: packageId em vez de package
+  formData.append('description', desc.value);
+  formData.append('days', days.value);
+  formData.append('schedule', schedule.value);
+  formData.append('price', price.value);
+  formData.append('image', image.files[0]);
+  
+  // DEBUG
+  debugFormData(formData);
+  
+  try {
+    this.innerHTML = '<div class="loading-spinner"></div> Salvando...';
+    this.disabled = true;
+    
+    const res = await fetch(`${API_URL}/destinations`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: formData
+    });
+    
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error('Server response:', errorText);
+      throw new Error(`HTTP ${res.status}: ${errorText}`);
+    }
+    
+    const result = await res.json();
+    alert('Destination saved successfully!');
+    document.getElementById('destinationModal').style.display = 'none';
+    resetForm(document.getElementById('destinationModal'));
+    
+  } catch (error) {
+    console.error('Error saving destination:', error);
+    alert(`Error saving destination: ${error.message}`);
+  } finally {
+    this.innerHTML = '<i class="fas fa-save"></i> Save Destination';
+    this.disabled = false;
+  }
+});
+
+document.getElementById('saveBlog')?.addEventListener('click', async function() {
+  const title = document.getElementById('blogTitle');
+  const text = document.getElementById('blogText');
+  const location = document.getElementById('blogLocation');
+  const media = document.getElementById('blogMedia');
+  
+  const isTitleValid = validateField(title, document.getElementById('blogTitleError'));
+  const isTextValid = validateField(text, document.getElementById('blogTextError'));
+  
+  if (!isTitleValid || !isTextValid) return;
+  
+  const formData = new FormData();
+  formData.append('title', title.value);
+  formData.append('content', text.value);
+  if (location.value) formData.append('location', location.value);
+  
+  // Adicionar múltiplos arquivos de mídia
+  for (let i = 0; i < media.files.length; i++) {
+    formData.append('media', media.files[i]);
+  }
+  
+  await saveData('/blogs', formData, this, 'blogModal');
+});
+
+document.getElementById('saveGallery')?.addEventListener('click', async function() {
+  const images = document.getElementById('galleryImages');
+  
+  const isImagesValid = validateFile(images, document.getElementById('galleryImagesError'), ['image/']);
+  
+  if (!isImagesValid) return;
+  
+  const formData = new FormData();
+  
+  // Adicionar múltiplas imagens
+  for (let i = 0; i < images.files.length; i++) {
+    formData.append('images', images.files[i]);
+  }
+  
+  await saveData('/gallery', formData, this, 'galleryModal');
+});
+
+// Validação em tempo real para campos de formulário
+document.querySelectorAll('.form-control').forEach(field => {
+  field.addEventListener('blur', function() {
+    const errorId = this.id + 'Error';
+    const errorElement = document.getElementById(errorId);
+    if (errorElement) {
+      validateField(this, errorElement);
+    }
+  });
+});
+
+// Prevenir envio do formulário ao pressionar Enter
+document.querySelectorAll('.modal').forEach(modal => {
+  modal.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+    }
+  });
+});
+
+console.log('Admin Uploads script loaded successfully!');
+</script>
+
+</body>
+</html>

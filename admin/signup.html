@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Sign Up</title>
+</head>
+<body>
+  <h2>Admin Sign Up</h2>
+  <form id="signupForm">
+    <input type="text" id="name" placeholder="Name" required><br>
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+    <input type="text" id="secretCode" placeholder="Secret Code" required><br>
+    <button type="submit">Sign Up</button>
+    <a href="login.html">already ha</a>
+  </form>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const secretCode = document.getElementById("secretCode").value;
+
+      const response = await fetch("http://localhost:5000/api/auth/signup-admin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password, secretCode })
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        alert("Sign up complete ✅");
+      } else {
+        alert(data.message || "Error signing up");
+      }
+    });
+  </script>
+</body>
+</html>

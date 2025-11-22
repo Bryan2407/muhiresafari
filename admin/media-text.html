@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌍 Admin Uploads - Muhire Safari</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d5c3e;
+      --primary-light: #1a7d56;
+      --secondary: #d4af37;
+      --dark: #1a2b23;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --gray-light: #e9ecef;
+      --border-radius: 8px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(to bottom, var(--dark), var(--primary));
+      color: white;
+      padding: 24px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .sidebar-header {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 16px;
+    }
+
+    .sidebar h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar h2 i {
+      color: var(--secondary);
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      margin-bottom: 4px;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-left: 4px solid var(--secondary);
+    }
+
+    .sidebar a i {
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid var(--gray-light);
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+      border-color: var(--primary-light);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--border-radius);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .modal-header {
+      padding: 20px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      color: var(--dark);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .close {
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: var(--transition);
+    }
+
+    .close:hover {
+      color: var(--dark);
+    }
+
+    .modal-body {
+      padding: 0 24px 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--gray-light);
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 92, 62, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .file-input-wrapper input[type=file] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .file-input-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background-color: var(--gray-light);
+      border: 1px dashed var(--gray);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .file-input-label:hover {
+      background-color: #e2e6ea;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-light);
+    }
+
+    .btn:disabled {
+      background-color: var(--gray);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Loading states */
+    .loading {
+      color: var(--gray);
+      font-style: italic;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Error states */
+    .error-message {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-control.error {
+      border-color: #dc3545;
+    }
+
+    /* Success states */
+    .success-message {
+      color: #28a745;
+      font-size: 0.875rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 80px;
+      }
+      
+      .sidebar h2 span, .sidebar a span {
+        display: none;
+      }
+      
+      .sidebar a {
+        justify-content: center;
+        padding: 12px;
+      }
+      
+      .sidebar-header {
+        padding: 0 12px 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        height: auto;
+      }
+      
+      .sidebar ul {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+      
+      .sidebar li {
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+      
+      .sidebar a {
+        padding: 12px 16px;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+      }
+      
+      .sidebar a:hover, .sidebar a.active {
+        border-left: none;
+        border-bottom: 4px solid var(--secondary);
+      }
+      
+      .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-globe-africa"></i> <span>Muhire Safari</span></h2>
+    </div>
+    <ul>
+      <li><a href="dashboard.html"><i class="fas fa-chart-bar"></i> <span>Dashboard</span></a></li>
+      <li><a href="users-managment.html"><i class="fas fa-users"></i> <span>User Management</span></a></li>
+      <li><a href="media.html" class="active"><i class="fas fa-photo-video"></i> <span>Media</span></a></li>
+      <li><a href="#"><i class="fas fa-hotel"></i> <span>Hotels</span></a></li>
+      <li><a href="#"><i class="fas fa-plane"></i> <span>Flights</span></a></li>
+      <li><a href="#"><i class="fas fa-images"></i> <span>Gallery</span></a></li>
+      <li><a href="#"><i class="fas fa-blog"></i> <span>Blog</span></a></li>
+      <li><a href="#"><i class="fas fa-calendar-check"></i> <span>Bookings</span></a></li>
+      <li><a href="#"><i class="fas fa-credit-card"></i> <span>Payments</span></a></li>
+      <li><a href="#"><i class="fas fa-map-marker-alt"></i> <span>Site Visits</span></a></li>
+      <li><a href="#"><i class="fas fa-chart-line"></i> <span>Revenue</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="header">
+      <h1>Content Management</h1>
+      <div class="user-info">
+        <div class="user-avatar">AJ</div>
+        <div>
+          <div style="font-weight: 600;">Admin User</div>
+          <div style="font-size: 0.8rem; color: var(--gray);">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card" data-modal="bannerModal">
+        <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Banner</h3>
+        <p>Upload promotional banners for the homepage</p>
+      </div>
+      <div class="card" data-modal="packageModal">
+        <div class="card-icon"><i class="fas fa-box"></i></div>
+        <h3>Packages</h3>
+        <p>Create and manage travel packages</p>
+      </div>
+      <div class="card" data-modal="destinationModal">
+        <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h3>Destinations</h3>
+        <p>Add new travel destinations</p>
+      </div>
+      <div class="card" data-modal="acomodPackageModal">
+        <div class="card-icon"><i class="fas fa-tags"></i></div>
+        <h3>Accommodation Packages</h3>
+        <p>Manage accommodation package types</p>
+      </div>
+      <div class="card" data-modal="acomodationModal">
+        <div class="card-icon"><i class="fas fa-hotel"></i></div>
+        <h3>Accommodation</h3>
+        <p>Add hotels and lodging options</p>
+      </div>
+      <div class="card" data-modal="blogModal">
+        <div class="card-icon"><i class="fas fa-blog"></i></div>
+        <h3>Blog</h3>
+        <p>Create and publish blog posts</p>
+      </div>
+      <div class="card" data-modal="galleryModal">
+        <div class="card-icon"><i class="fas fa-images"></i></div>
+        <h3>Gallery</h3>
+        <p>Upload images to the gallery</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <div id="acomodPackageModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-tags"></i> New Accommodation Package</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="acomodPackageForm">
+          <div class="form-group">
+            <label for="acomodPackageName">Package Name *</label>
+            <input type="text" id="acomodPackageName" name="name" class="form-control" placeholder="Enter package name" required>
+            <div class="error-message" id="acomodPackageNameError"></div>
+          </div>
+          <div class="form-group">
+            <label for="acomodPackageDesc">Short Description *</label>
+            <textarea id="acomodPackageDesc" name="description" class="form-control" rows="3" placeholder="Enter package description" required></textarea>
+            <div class="error-message" id="acomodPackageDescError"></div>
+          </div>
+          <div class="form-group">
+            <label>Package Image *</label>
+            <div class="file-input-wrapper">
+              <div class="file-input-label">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Choose image file</span>
+              </div>
+              <input type="file" id="acomodPackageImage" name="image" accept="image/*" required>
+            </div>
+            <div class="error-message" id="acomodPackageImageError"></div>
+          </div>
+          <button type="submit" class="btn btn-block" id="saveAcomodPackage">
+            <i class="fas fa-save"></i> Save Accommodation Package
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="acomodationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-hotel"></i> New Accommodation</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="acomodationForm">
+          <div class="form-group">
+            <label for="accomName">Accommodation Name *</label>
+            <input type="text" id="accomName" name="name" class="form-control" placeholder="Enter accommodation name" required>
+            <div class="error-message" id="accomNameError"></div>
+          </div>
+          <div class="form-group">
+            <label for="accomPackage">Package Type *</label>
+            <select id="accomPackage" name="packageId" class="form-control" required>
+              <option value="">Select a package...</option>
+            </select>
+            <div class="error-message" id="accomPackageError"></div>
+          </div>
+          <div class="form-group">
+            <label for="accomDesc">Description *</label>
+            <textarea id="accomDesc" name="description" class="form-control" rows="4" placeholder="Enter accommodation description" required></textarea>
+            <div class="error-message" id="accomDescError"></div>
+          </div>
+          <div class="form-group">
+            <label for="accomPrice">Price *</label>
+            <input type="number" id="accomPrice" name="price" class="form-control" placeholder="Enter price" min="0" step="0.01" required>
+            <div class="error-message" id="accomPriceError"></div>
+          </div>
+          <div class="form-group">
+            <label>Accommodation Images *</label>
+            <div class="file-input-wrapper">
+              <div class="file-input-label">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Choose image files (multiple)</span>
+              </div>
+              <input type="file" id="accomImages" name="images" accept="image/*" multiple required>
+            </div>
+            <div class="error-message" id="accomImagesError"></div>
+          </div>
+          <button type="submit" class="btn btn-block" id="saveAcomodation">
+            <i class="fas fa-save"></i> Save Accommodation
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outros modais (mantenha desabilitados por enquanto) -->
+  <div id="bannerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-bullhorn"></i> New Banner</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p style="text-align: center; padding: 40px; color: var(--gray);">
+          <i class="fas fa-tools" style="font-size: 3rem; margin-bottom: 20px;"></i><br>
+          Feature coming soon...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="packageModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-box"></i> New Package</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p style="text-align: center; padding: 40px; color: var(--gray);">
+          <i class="fas fa-tools" style="font-size: 3rem; margin-bottom: 20px;"></i><br>
+          Feature coming soon...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="destinationModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-map-marker-alt"></i> New Destination</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p style="text-align: center; padding: 40px; color: var(--gray);">
+          <i class="fas fa-tools" style="font-size: 3rem; margin-bottom: 20px;"></i><br>
+          Feature coming soon...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="blogModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-blog"></i> New Blog Post</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p style="text-align: center; padding: 40px; color: var(--gray);">
+          <i class="fas fa-tools" style="font-size: 3rem; margin-bottom: 20px;"></i><br>
+          Feature coming soon...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="galleryModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2><i class="fas fa-images"></i> New Gallery Images</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p style="text-align: center; padding: 40px; color: var(--gray);">
+          <i class="fas fa-tools" style="font-size: 3rem; margin-bottom: 20px;"></i><br>
+          Feature coming soon...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+const API_URL = "http://localhost:5000/api";
+
+// Token de autenticação
+const getAuthToken = () => {
+  return localStorage.getItem("adminToken") || "";
+};
+
+// Verificar autenticação
+const checkAuth = () => {
+  const token = getAuthToken();
+  if (!token) {
+    window.location.href = "index.html";
+    return false;
+  }
+  return true;
+};
+
+// Verificar autenticação ao carregar
+if (!checkAuth()) {
+  alert("Sessão expirada. Por favor, faça login novamente.");
+}
+
+// --- Funções principais ---
+
+// Abrir modais
+document.querySelectorAll(".card").forEach(card => {
+  card.addEventListener("click", async () => {
+    if (!checkAuth()) return;
+    
+    const modal = document.getElementById(card.dataset.modal);
+    if (!modal) return;
+    
+    modal.style.display = "flex";
+
+    // Carregar packages para o select
+    if (card.dataset.modal === "acomodationModal") {
+      await loadAcomodPackages();
+    }
+  });
+});
+
+// Fechar modais
+document.querySelectorAll(".close").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const modal = btn.closest(".modal");
+    modal.style.display = "none";
+  });
+});
+
+window.addEventListener("click", e => {
+  if (e.target.classList.contains("modal")) {
+    e.target.style.display = "none";
+  }
+});
+
+// Carregar accommodation packages
+async function loadAcomodPackages() {
+  const select = document.getElementById("accomPackage");
+  select.innerHTML = "<option value=''>Loading packages...</option>";
+  
+  try {
+    const res = await fetch(`${API_URL}/acomod-packages`);
+    if (!res.ok) throw new Error('Failed to fetch packages');
+    
+    const packages = await res.json();
+    
+    if (Array.isArray(packages) && packages.length > 0) {
+      select.innerHTML = '<option value="">Select a package...</option>' + 
+        packages.map(p => `<option value="${p._id}">${p.name}</option>`).join("");
+    } else {
+      select.innerHTML = "<option value=''>No packages available</option>";
+    }
+  } catch (error) {
+    console.error("Error loading packages:", error);
+    select.innerHTML = "<option value=''>Error loading packages</option>";
+  }
+}
+
+// Mostrar nome do arquivo selecionado
+document.querySelectorAll('input[type="file"]').forEach(input => {
+  input.addEventListener('change', function() {
+    const label = this.previousElementSibling;
+    const files = this.files;
+    
+    if (files.length > 0) {
+      if (files.length === 1) {
+        label.innerHTML = `<i class="fas fa-file"></i> <span>${files[0].name}</span>`;
+      } else {
+        label.innerHTML = `<i class="fas fa-files"></i> <span>${files.length} files selected</span>`;
+      }
+    } else {
+      label.innerHTML = `<i class="fas fa-cloud-upload-alt"></i> <span>Choose file</span>`;
+    }
+  });
+});
+
+// ✅ Acomodation Package Form
+document.getElementById('acomodPackageForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const formData = new FormData(this);
+  const button = this.querySelector('button[type="submit"]');
+  
+  try {
+    button.innerHTML = '<div class="loading-spinner"></div> Saving...';
+    button.disabled = true;
+    
+    const res = await fetch(`${API_URL}/acomod-packages`, {
+      method: 'POST',
+      body: formData
+    });
+    
+    if (!res.ok) {
+      const error = await res.json();
+      throw new Error(error.message || 'Failed to save package');
+    }
+    
+    const result = await res.json();
+    alert('✅ Accommodation package saved successfully!');
+    this.reset();
+    document.getElementById('acomodPackageModal').style.display = 'none';
+    
+    // Reset file label
+    const fileLabel = this.querySelector('.file-input-label');
+    fileLabel.innerHTML = `<i class="fas fa-cloud-upload-alt"></i> <span>Choose image file</span>`;
+    
+  } catch (error) {
+    console.error('Error:', error);
+    alert(`❌ Error: ${error.message}`);
+  } finally {
+    button.innerHTML = '<i class="fas fa-save"></i> Save Accommodation Package';
+    button.disabled = false;
+  }
+});
+
+// ✅ Acomodation Form - CORRIGIDO
+document.getElementById('acomodationForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const formData = new FormData(this);
+  const button = this.querySelector('button[type="submit"]');
+  
+  // Debug: verificar o que está sendo enviado
+  console.log('📤 Enviando Acomodation:');
+  for (let [key, value] of formData.entries()) {
+    if (value instanceof File) {
+      console.log(`${key}: FILE - ${value.name}`);
+    } else {
+      console.log(`${key}: ${value}`);
+    }
+  }
+  
+  try {
+    button.innerHTML = '<div class="loading-spinner"></div> Saving...';
+    button.disabled = true;
+    
+    const res = await fetch(`${API_URL}/acomodations`, {
+      method: 'POST',
+      body: formData
+    });
+    
+    if (!res.ok) {
+      const error = await res.json();
+      throw new Error(error.message || 'Failed to save accommodation');
+    }
+    
+    const result = await res.json();
+    alert('✅ Accommodation saved successfully!');
+    this.reset();
+    document.getElementById('acomodationModal').style.display = 'none';
+    
+    // Reset file label
+    const fileLabel = this.querySelector('.file-input-label');
+    fileLabel.innerHTML = `<i class="fas fa-cloud-upload-alt"></i> <span>Choose image files (multiple)</span>`;
+    
+  } catch (error) {
+    console.error('Error:', error);
+    alert(`❌ Error: ${error.message}`);
+  } finally {
+    button.innerHTML = '<i class="fas fa-save"></i> Save Accommodation';
+    button.disabled = false;
+  }
+});
+
+// Testar conexão com a API
+async function testAPI() {
+  try {
+    const res = await fetch(`${API_URL}/acomod-packages`);
+    console.log('✅ API está funcionando!');
+  } catch (error) {
+    console.log('❌ API não está respondendo:', error);
+    alert('Cannot connect to server. Please make sure the backend is running on localhost:5000');
+  }
+}
+
+// Testar ao carregar
+testAPI();
+
+console.log('✅ Admin Dashboard loaded successfully!');
+  </script>
+</body>
+</html>
