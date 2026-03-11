@@ -8,6 +8,7 @@ import { MapPin, Star, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
+import { getApiUrl, getImageUrl } from "@/lib/api-client";
 
 interface Package {
   _id: string;
@@ -20,10 +21,12 @@ interface Accommodation {
   _id: string;
   name: string;
   description: string;
-  image: string;
+  images?: string[];
+  image?: string;
   location?: string;
   rating?: number;
-  acomodpackage: string;
+  price?: number;
+  package?: string | { _id: string; name: string };
 }
 
 const PackageAccommodationsPage = () => {
@@ -37,19 +40,20 @@ const PackageAccommodationsPage = () => {
     const fetchData = async () => {
       try {
         // Fetch package details
-        const packageResponse = await fetch(`http://localhost:5000/api/acomod-package/${id}`);
+        const packageResponse = await fetch(getApiUrl(`/acomod-package/${id}`));
         const packageResult = await packageResponse.json();
         setPackageData(packageResult.data || packageResult);
 
         // Fetch accommodations for this package
-        const accommodationsResponse = await fetch(`http://localhost:5000/api/acomodations`);
+        const accommodationsResponse = await fetch(getApiUrl("/acomodations"));
         const accommodationsResult = await accommodationsResponse.json();
         const allAccommodations = accommodationsResult.data || accommodationsResult;
         
-        // Filter accommodations by package
-        const filtered = allAccommodations.filter(
-          (acc: any) => acc.package?._id === id || acc.acomodpackage === id
-        );
+        // Filter accommodations by package - handle both populated and non-populated cases
+        const filtered = allAccommodations.filter((acc: Accommodation) => {
+          const packageId = typeof acc.package === 'object' ? acc.package?._id : acc.package;
+          return packageId === id;
+        });
         setAccommodations(filtered);
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -95,9 +99,7 @@ const PackageAccommodationsPage = () => {
     );
   }
 
-  const bannerImage = packageData.image?.startsWith('http') 
-    ? packageData.image 
-    : `http://localhost:5000/${packageData.image?.replace(/\\/g, '/') || ''}`;
+  const bannerImage = getImageUrl(packageData.image ? `acomodations/${packageData.image.replace(/\\/g, '/')}` : '');
 
   return (
     <div className="min-h-screen">
@@ -127,10 +129,9 @@ const PackageAccommodationsPage = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {accommodations.map((accommodation) => {
-                const imageUrl = accommodation.image.startsWith('http')
-                  ? accommodation.image
-                  : `http://localhost:5000/uploads/acomodations/${accommodation.image}`;
+            {accommodations.map((accommodation) => {
+                const imgSrc = accommodation.images?.[0] || accommodation.image || '';
+                const imageUrl = getImageUrl(imgSrc ? `acomodations/${imgSrc}` : '');
 
                 return (
                   <Card

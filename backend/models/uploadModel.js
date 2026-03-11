@@ -13,7 +13,7 @@ const uploadSchema = new mongoose.Schema(
     schedule: String,
     price: Number,
     location: String,
-    media: [String], // imagens ou vídeos
+    media: [String], // Images or videos
   },
   { timestamps: true }
 );

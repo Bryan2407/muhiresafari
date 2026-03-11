@@ -1,6 +1,7 @@
+  // Accommodation package CRUD controller
   import AcomodPackage from "../models/AcomodPackage.js";
 
-  // Criar novo AcomodPackage
+  // Create a new accommodation package
   export const createAcomodPackage = async (req, res) => {
     try {
       const { name, description } = req.body;
@@ -15,7 +16,7 @@
     }
   };
 
-  // Listar todos os AcomodPackages
+  // List all accommodation packages
   export const listAcomodPackages = async (req, res) => {
     try {
       const acomodPackages = await AcomodPackage.find();
@@ -25,7 +26,7 @@
     }
   };
 
-  // Pegar AcomodPackage por ID
+  // Get accommodation package by ID
   export const getAcomodPackageById = async (req, res) => {
     try {
       const acomodPackage = await AcomodPackage.findById(req.params.id);
@@ -36,7 +37,7 @@
     }
   };
 
-  // Atualizar AcomodPackage
+  // Update accommodation package
   export const updateAcomodPackage = async (req, res) => {
     try {
       const acomodPackage = await AcomodPackage.findById(req.params.id);
@@ -53,7 +54,7 @@
     }
   };
 
-  // Deletar AcomodPackage
+  // Delete accommodation package
   export const deleteAcomodPackage = async (req, res) => {
     try {
       const acomodPackage = await AcomodPackage.findByIdAndDelete(req.params.id);

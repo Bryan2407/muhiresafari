@@ -33,11 +33,11 @@ const DestinationCard = ({ image, title, location, rating, price }: DestinationC
         </div>
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-sm text-muted-foreground">A partir de</span>
+            <span className="text-sm text-muted-foreground">From</span>
             <p className="text-2xl font-bold text-primary">{price}</p>
           </div>
           <button className="px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-all font-semibold">
-            Ver mais
+            View More
           </button>
         </div>
       </CardContent>

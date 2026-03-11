@@ -1,4 +1,4 @@
-//middlewere/auth.js
+// Admin-only JWT guard
 import jwt from "jsonwebtoken";
 
 export const authAdmin = (req, res, next) => {

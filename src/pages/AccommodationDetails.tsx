@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MapPin, Calendar, DollarSign, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
+import { getApiUrl, getImageUrl } from "@/lib/api-client";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface AccommodationDetails {
   _id: string;
@@ -26,6 +28,8 @@ interface AccommodationDetails {
 const AccommodationDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { isAuthenticated } = useAuth();
   const [accommodation, setAccommodation] = useState<AccommodationDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -33,7 +37,7 @@ const AccommodationDetails = () => {
   useEffect(() => {
     const fetchAccommodationDetails = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/api/acomodations/${id}`);
+        const response = await fetch(getApiUrl(`/acomodations/${id}`));
         const result = await response.json();
         if (result.success) {
           setAccommodation(result.data);
@@ -97,7 +101,7 @@ const AccommodationDetails = () => {
           <div className="space-y-4">
             <div className="relative overflow-hidden rounded-lg shadow-xl h-[500px]">
               <img
-                src={`http://localhost:5000/uploads/acomodations/${accommodation.images[selectedImage]}`}
+                src={getImageUrl(accommodation.images[selectedImage] ? `acomodations/${accommodation.images[selectedImage]}` : '')}
                 alt={accommodation.name}
                 className="w-full h-full object-cover"
               />
@@ -115,7 +119,7 @@ const AccommodationDetails = () => {
                     }`}
                   >
                     <img
-                      src={`http://localhost:5000/uploads/acomodations/${image}`}
+                      src={getImageUrl(image ? `acomodations/${image}` : '')}
                       alt={`${accommodation.name} ${index + 1}`}
                       className="w-full h-24 object-cover"
                     />
@@ -187,7 +191,17 @@ const AccommodationDetails = () => {
               </div>
             )}
 
-            <Button size="lg" className="w-full text-lg py-6">
+            <Button 
+              size="lg" 
+              className="w-full text-lg py-6"
+              onClick={() => {
+                if (isAuthenticated) {
+                  navigate(`/reservation?accommodation=${encodeURIComponent(accommodation.name)}&accommodationId=${accommodation._id}&price=${accommodation.price || 0}`);
+                } else {
+                  navigate("/login", { state: { from: location } });
+                }
+              }}
+            >
               Book Now
             </Button>
           </div>

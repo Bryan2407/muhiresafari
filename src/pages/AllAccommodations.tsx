@@ -7,6 +7,7 @@ import PackageCard from "@/components/PackageCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import accommodationsBannerImage from "@/assets/about-group.jpg";
+import { getApiUrl, getImageUrl } from "@/lib/api-client";
 
 interface Accommodation {
   _id: string;
@@ -39,8 +40,8 @@ const AllAccommodations = () => {
     const fetchData = async () => {
       try {
         const [accommodationsRes, packagesRes] = await Promise.all([
-          fetch("http://localhost:5000/api/acomodations"),
-          fetch("http://localhost:5000/api/acomod-package")
+          fetch(getApiUrl("/acomodations")),
+          fetch(getApiUrl("/acomod-package"))
         ]);
         
         const accommodationsResult = await accommodationsRes.json();
@@ -123,7 +124,7 @@ const AllAccommodations = () => {
                 {group.accommodations.map((accommodation) => (
                   <PackageCard
                     key={accommodation._id}
-                    image={`http://localhost:5000/uploads/acomodations/${accommodation.images[0]}`}
+                    image={getImageUrl(accommodation.images?.[0] ? `acomodations/${accommodation.images[0]}` : '')}
                     title={accommodation.name}
                     location={accommodation.location || group.package.name}
                     rating={4.5}

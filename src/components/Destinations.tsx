@@ -8,30 +8,30 @@ const destinations = [
   {
     image: santoriniImage,
     title: "Santorini",
-    location: "Grécia",
+    location: "Greece",
     rating: 4.9,
-    price: "R$ 3.299"
+    price: "$3,299"
   },
   {
     image: machuPicchuImage,
     title: "Machu Picchu",
     location: "Peru",
     rating: 4.8,
-    price: "R$ 2.899"
+    price: "$2,899"
   },
   {
     image: baliImage,
     title: "Bali",
-    location: "Indonésia",
+    location: "Indonesia",
     rating: 4.9,
-    price: "R$ 2.499"
+    price: "$2,499"
   },
   {
     image: dubaiImage,
     title: "Dubai",
-    location: "Emirados Árabes",
+    location: "United Arab Emirates",
     rating: 4.7,
-    price: "R$ 4.199"
+    price: "$4,199"
   }
 ];
 
@@ -41,10 +41,10 @@ const Destinations = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            Destinos Populares
+            Popular Destinations
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Explore os lugares mais incríveis e experiências inesquecíveis
+            Explore the most incredible places and unforgettable experiences
           </p>
         </div>
         

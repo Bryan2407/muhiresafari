@@ -5,8 +5,7 @@ import santoriniImage from "@/assets/destination-santorini.jpg";
 import machuPicchuImage from "@/assets/destination-machu-picchu.jpg";
 import baliImage from "@/assets/destination-bali.jpg";
 import Autoplay from "embla-carousel-autoplay";
-
-const API_BASE = "http://localhost:5000/api";
+import { getApiUrl, getImageUrl } from "@/lib/api-client";
 
 interface Banner {
   image: string;
@@ -44,12 +43,12 @@ const Hero = () => {
   useEffect(() => {
     const loadBanners = async () => {
       try {
-        const res = await fetch(`${API_BASE}/banners`);
+        const res = await fetch(getApiUrl("/banners"));
         const data: Banner[] = await res.json();
         
         if (data && data.length > 0) {
           const formattedBanners = data.map((b) => ({
-            image: `${API_BASE.replace("/api", "")}/${b.image.replace(/\\/g, '/')}`,
+            image: getImageUrl(b.image),
             text: b.text || "",
             slogan: b.slogan || ""
           }));

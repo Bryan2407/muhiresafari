@@ -1,78 +1,107 @@
-// controllers/paymentController.js
+import crypto from "crypto";
 import Payment from "../models/Payment.js";
+import flutterwave from "../config/flutterwave.js";
 
-const FLW_SECRET_KEY = process.env.FLW_SECRET_KEY;
-
-export const initiatePayment = async (req, res) => {
+/* =========================
+   Create payment
+========================= */
+export const createPayment = async (req, res) => {
   try {
-    const { amount, currency, customer } = req.body;
-
-    if (!amount || typeof amount !== "number" || amount <= 0)
-      return res.status(400).json({ error: "amount inválido" });
-
-    if (!customer || !customer.email || !customer.name || !customer.phone)
-      return res.status(400).json({ error: "customer inválido" });
-
-    const payment = await Payment.create({
+    const {
       amount,
-      currency: currency || "RWF",
-      customer,
-      status: "pending",
-    });
+      currency = "USD",
+      item_id,
+      payment_type
+    } = req.body;
 
-    const payload = {
-      tx_ref: payment._id.toString(),
-      amount,
-      currency: currency || "RWF",
-      redirect_url: `${process.env.BASE_URL}/api/payments/callback`,
-      customer: {
-        email: customer.email,
-        phonenumber: customer.phone,
-        name: customer.name,
-      },
-      customizations: {
-        title: "Pagamento Turismo",
-        description: "Reserva de viagem",
-      },
-    };
-
-    const response = await fetch("https://api.flutterwave.com/v3/payments", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${FLW_SECRET_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const data = await response.json();
-
-    if (data.status === "success" && data.data?.link) {
-      return res.status(200).json({ link: data.data.link });
-    } else {
-      return res.status(400).json({ error: data.message || "Erro no Flutterwave" });
+    // Required fields validation
+    if (!amount || !item_id || !payment_type) {
+      return res.status(400).json({
+        message: "amount, item_id e payment_type são obrigatórios"
+      });
     }
-  } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: "Erro interno" });
+
+    // Can be a logged-in user or a guest
+    const userId = req.user?.id || null;
+
+    // Unique reference
+    const tx_ref = `MUHIRE-${crypto.randomUUID()}`;
+
+    // Persist a pending payment before redirecting
+    const payment = await Payment.create({
+      userId,
+      item_id,
+      payment_type,
+      amount,
+      currency,
+      tx_ref,
+      status: "pending"
+    });
+
+    // Create payment on Flutterwave
+    const response = await flutterwave.post("/payments", {
+      tx_ref,
+      amount,
+      currency,
+
+      redirect_url: `${process.env.CLIENT_URL}/payment-success`,
+
+      customer: {
+        email: req.user?.email || "guest@muhire.com",
+        name: req.user?.fullName || "Guest User"
+      },
+
+      customizations: {
+        title: "Muhire Safari",
+        description: "Pagamento de reserva"
+      }
+    });
+
+    return res.json({
+      paymentLink: response.data.data.link
+    });
+
+  } catch (error) {
+    console.error("❌ Create payment error:", error);
+    res.status(500).json({
+      message: "Erro ao criar pagamento"
+    });
   }
 };
 
-export const paymentCallback = async (req, res) => {
+/* =========================
+   Verify payment
+========================= */
+export const verifyPayment = async (req, res) => {
   try {
-    const { transaction_id, tx_ref, status } = req.query;
-    if (!tx_ref) return res.status(400).json({ error: "tx_ref não fornecido" });
+    const { transaction_id } = req.query;
 
-    const payment = await Payment.findById(tx_ref);
-    if (!payment) return res.status(404).json({ error: "Pagamento não encontrado" });
+    if (!transaction_id) {
+      return res.status(400).json({ message: "transaction_id ausente" });
+    }
 
-    payment.status = status === "successful" ? "success" : "failed";
-    payment.transactionId = transaction_id;
+    const response = await flutterwave.get(
+      `/transactions/${transaction_id}/verify`
+    );
 
-    await payment.save();
-    return res.status(200).json({ message: "Pagamento atualizado", payment });
-  } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: "Erro interno" });
+    const data = response.data.data;
+
+    const payment = await Payment.findOne({ tx_ref: data.tx_ref });
+    if (!payment) {
+      return res.status(404).json({ message: "Pagamento não encontrado" });
+    }
+
+    if (data.status === "successful") {
+      payment.status = "successful";
+      payment.flutterwaveId = data.id;
+      payment.meta = data;
+      await payment.save();
+    }
+
+    res.json({ payment });
+
+  } catch (error) {
+    console.error("❌ Verify payment error:", error);
+    res.status(500).json({ message: "Erro ao verificar pagamento" });
   }
 };

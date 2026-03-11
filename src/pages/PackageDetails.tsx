@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { MapPin, Star, Calendar, Users, ArrowLeft } from "lucide-react";
+import { getApiUrl, getImageUrl } from "@/lib/api-client";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface Package {
   _id: string;
@@ -23,13 +25,15 @@ interface Package {
 const PackageDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { isAuthenticated } = useAuth();
   const [packageData, setPackageData] = useState<Package | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchPackage = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/api/packages/${id}`);
+        const response = await fetch(getApiUrl(`/packages/${id}`));
         const result = await response.json();
         setPackageData(result.data || result);
       } catch (error) {
@@ -94,7 +98,7 @@ const PackageDetails = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div>
               <img
-                src={`http://localhost:5000/uploads/packages/${packageData.image}`}
+                src={getImageUrl(packageData.image ? `packages/${packageData.image}` : '')}
                 alt={packageData.name}
                 className="w-full h-96 object-cover rounded-lg shadow-xl"
               />
@@ -162,7 +166,18 @@ const PackageDetails = () => {
                 </div>
               )}
 
-              <Button size="lg" className="w-full">
+              <Button 
+                size="lg" 
+                className="w-full"
+                onClick={() => {
+                  if (isAuthenticated) {
+                    const priceValue = packageData.price ? parseFloat(packageData.price.replace(/[^0-9.]/g, "")) || 0 : 0;
+                    navigate(`/reservation?package=${encodeURIComponent(packageData.name)}&packageId=${packageData._id}&price=${priceValue}`);
+                  } else {
+                    navigate("/login", { state: { from: location } });
+                  }
+                }}
+              >
                 Book Now
               </Button>
             </div>

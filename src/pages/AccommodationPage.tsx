@@ -14,7 +14,7 @@ const AccommodationPage = () => {
         subtitle="Comfortable stays for your perfect adventure"
       />
       <div className="py-12">
-        <Accommodations />
+        <Accommodations showAll={true} />
       </div>
       <Footer />
     </div>

@@ -1,68 +1,100 @@
 import Banner from "../models/Banner.js";
 
-// ✅ Criar banner
+// Create a banner
 export const createBanner = async (req, res) => {
   try {
     const { text, slogan, link } = req.body;
-    const image = req.files?.image?.[0]?.path || null;
-    const video = req.files?.video?.[0]?.path || null;
 
-    const newBanner = new Banner({ text, slogan, link, image, video });
+    const image = req.files?.image?.[0]
+      ? `/uploads/banners/${req.files.image[0].filename}`
+      : null;
+
+    const video = req.files?.video?.[0]
+      ? `/uploads/banners/${req.files.video[0].filename}`
+      : null;
+
+    const newBanner = new Banner({
+      text,
+      slogan,
+      link,
+      image,
+      video,
+    });
+
     await newBanner.save();
-    res.json({ message: "Banner criado com sucesso!", banner: newBanner });
+
+    res.status(201).json({
+      message: "Banner criado com sucesso!",
+      banner: newBanner,
+    });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-// ✅ Listar todos banners
+// List all banners
 export const getBanners = async (req, res) => {
   try {
-    const banners = await Banner.find();
+    const banners = await Banner.find().sort({ createdAt: -1 });
     res.json(banners);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-// ✅ Pegar banner por ID
+// Get banner by ID
 export const getBannerById = async (req, res) => {
   try {
     const banner = await Banner.findById(req.params.id);
-    if (!banner) return res.status(404).json({ message: "Banner não encontrado" });
+    if (!banner)
+      return res.status(404).json({ message: "Banner não encontrado" });
+
     res.json(banner);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-// ✅ Atualizar banner
+// Update a banner
 export const updateBanner = async (req, res) => {
   try {
     const banner = await Banner.findById(req.params.id);
-    if (!banner) return res.status(404).json({ message: "Banner não encontrado" });
+    if (!banner)
+      return res.status(404).json({ message: "Banner não encontrado" });
 
     const { text, slogan, link } = req.body;
-    if (text) banner.text = text;
-    if (slogan) banner.slogan = slogan;
-    if (link) banner.link = link;
 
-    if (req.files?.image?.[0]) banner.image = req.files.image[0].path;
-    if (req.files?.video?.[0]) banner.video = req.files.video[0].path;
+    if (text !== undefined) banner.text = text;
+    if (slogan !== undefined) banner.slogan = slogan;
+    if (link !== undefined) banner.link = link;
+
+    if (req.files?.image?.[0]) {
+      banner.image = `/uploads/banners/${req.files.image[0].filename}`;
+    }
+
+    if (req.files?.video?.[0]) {
+      banner.video = `/uploads/banners/${req.files.video[0].filename}`;
+    }
 
     await banner.save();
-    res.json({ message: "Banner atualizado!", banner });
+
+    res.json({
+      message: "Banner atualizado com sucesso!",
+      banner,
+    });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-// ✅ Deletar banner
+// Delete a banner
 export const deleteBanner = async (req, res) => {
   try {
     const banner = await Banner.findByIdAndDelete(req.params.id);
-    if (!banner) return res.status(404).json({ message: "Banner não encontrado" });
-    res.json({ message: "Banner deletado!" });
+    if (!banner)
+      return res.status(404).json({ message: "Banner não encontrado" });
+
+    res.json({ message: "Banner deletado com sucesso!" });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

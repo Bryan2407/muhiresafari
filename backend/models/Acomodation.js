@@ -1,4 +1,4 @@
-import mongoose from "mongoose"; // ✅ IMPORTAÇÃO NECESSÁRIA
+import mongoose from "mongoose"; // Required import
 
 const acomodationSchema = new mongoose.Schema(
   {
@@ -8,11 +8,11 @@ const acomodationSchema = new mongoose.Schema(
     days: { type: Number },
     schedule: { type: String },
     price: { type: Number },
-    images: [String], // permite múltiplas imagens
+    images: [String], // Allows multiple images
     location: { type: String },
   },
   { timestamps: true }
 );
 
 const Acomodation = mongoose.model("Acomodation", acomodationSchema);
-export default Acomodation; // ✅ EXPORTAÇÃO CORRETA
+export default Acomodation; // Correct export

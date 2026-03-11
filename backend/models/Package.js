@@ -1,4 +1,5 @@
-  import mongoose from "mongoose";
+//package.js
+import mongoose from "mongoose";
 
   const packageSchema = new mongoose.Schema({
     name: String,

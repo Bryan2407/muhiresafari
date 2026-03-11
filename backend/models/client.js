@@ -1,18 +1,17 @@
-// models/client.js
+//models/client.js
 import mongoose from "mongoose";
 
 const clientSchema = new mongoose.Schema(
   {
-    fullName: { type: String, required: true, trim: true },
-    email: { type: String, required: true, unique: true, lowercase: true },
-    password: { type: String, required: true, minlength: 6 },
-    phone: { type: String, required: true },
+    fullName: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    phone: String,
+    password: { type: String, required: true },
+    role: { type: String, enum: ["admin", "user"], default: "user" },
     profileImage: { type: String, default: "default.png" },
-    role: { type: String, enum: ["user", "admin"], default: "user" },
+    emailVerified: { type: Boolean, default: false }
   },
   { timestamps: true }
 );
 
-const Client = mongoose.models.Client || mongoose.model("Client", clientSchema);
-
-export default Client;
+export default mongoose.model("Client", clientSchema);

@@ -1,3 +1,4 @@
+// Blog CRUD controller
 import Blog from "../models/Blog.js";
 
 export const createBlog = async (req, res) => {

@@ -1,3 +1,4 @@
+//routs/authRouts.js
 import express from "express";
 import { registerAdmin, loginAdmin } from "../controllers/authController.js";
 

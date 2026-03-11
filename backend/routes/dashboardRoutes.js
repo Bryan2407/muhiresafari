@@ -1,16 +1,16 @@
-// 📌 routes/dashboardRoutes.js
+// Dashboard stats routes
 import express from "express";
 import Client from "../models/client.js";
 import User from "../models/User.js";
+import Reservation from "../models/Reservation.js"; // Includes reservations
 import Visit from "../models/Visit.js";
-import Reservation from "../models/Reservation.js"; // ✅ adiciona reservas
-import { authAdmin } from "../middleware/auth.js"; // ✅ middleware para admins
+import { authAdmin } from "../middleware/auth.js"; // Admin-only access
 
 const router = express.Router();
 
 /**
  * @route   GET /dashboard/stats
- * @desc    Retorna estatísticas gerais
+ * @desc    Returns global stats
  * @access  Admin
  */
 router.get("/stats", authAdmin, async (req, res) => {
@@ -19,7 +19,7 @@ router.get("/stats", authAdmin, async (req, res) => {
     const adminsCount = await User.countDocuments({ role: "admin" });
     const reservationsCount = await Reservation.countDocuments();
 
-    // 🔹 Contagem de visitas por mês (últimos 6 meses)
+    // Visits grouped by month (last 6 months)
     const visits = await Visit.aggregate([
       {
         $group: {
@@ -45,12 +45,12 @@ router.get("/stats", authAdmin, async (req, res) => {
 
 /**
  * @route   GET /dashboard/users
- * @desc    Lista todos os usuários (admins + clientes)
+ * @desc    Lists all users (admins + clients)
  * @access  Admin
  */
 router.get("/users", authAdmin, async (req, res) => {
   try {
-    // se você guarda clientes separados de usuários
+    // If clients are stored separately from admin users
     const clients = await Client.find().select("-password");
     const admins = await User.find().select("-password");
 

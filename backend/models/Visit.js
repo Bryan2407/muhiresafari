@@ -1,3 +1,4 @@
+//visit.js
 import mongoose from "mongoose";
 
 const visitSchema = new mongoose.Schema(
@@ -6,6 +7,8 @@ const visitSchema = new mongoose.Schema(
     date: Date,
     notes: String,
     status: { type: String, default: "scheduled" },
+    ip: String,
+    userAgent: String,
   },
   { timestamps: true }
 );

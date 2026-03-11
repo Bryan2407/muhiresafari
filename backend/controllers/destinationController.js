@@ -1,102 +1,143 @@
+// Destination CRUD controller
 import Destination from "../models/Destination.js";
 
-// Criar destino
+/**
+ * Create destination
+ */
 export const createDestination = async (req, res) => {
   try {
-    console.log('Received data:', req.body);
-    console.log('Received file:', req.file);
-
     const { name, packageId, description, days, schedule, price } = req.body;
-    const image = req.file ? req.file.path : null;
 
-    // Validação básica
+    // Basic validation
     if (!name || !packageId || !description || !days || !schedule || !price) {
-      return res.status(400).json({ 
-        message: "Todos os campos são obrigatórios",
-        received: { name, packageId, description, days, schedule, price }
+      return res.status(400).json({
+        message: "Todos os campos são obrigatórios"
       });
     }
 
+    // Store only a relative path; full URL is derived at response time
+    const image = req.file
+      ? `uploads/destinations/${req.file.filename}`
+      : null;
+
     const newDestination = new Destination({
       name,
-      package: packageId, // Note: no model é 'package', mas recebemos 'packageId' do frontend
+      package: packageId,
       description,
-      days: parseInt(days),
+      days: Number(days),
       schedule,
-      price: parseFloat(price),
+      price: Number(price),
       image
     });
 
     await newDestination.save();
-    res.status(201).json({ 
-      message: "Destination criado com sucesso!", 
-      destination: newDestination 
+
+    res.status(201).json({
+      message: "Destination criado com sucesso!",
+      destination: newDestination
     });
-  } catch (err) {
-    console.error('Error creating destination:', err);
-    res.status(500).json({ 
+  } catch (error) {
+    console.error("Erro ao criar destino:", error);
+    res.status(500).json({
       message: "Erro interno do servidor",
-      error: err.message 
+      error: error.message
     });
   }
 };
 
-// Listar todos os destinos
+/**
+ * List all destinations
+ */
 export const getDestinations = async (req, res) => {
   try {
-    const destinations = await Destination.find().populate('package');
-    res.json(destinations);
-  } catch (err) {
-    console.error('Error fetching destinations:', err);
-    res.status(500).json({ message: err.message });
+    const destinations = await Destination.find().populate("package");
+
+    // Optionally return a fully qualified URL for the image
+    const formatted = destinations.map(dest => ({
+      ...dest._doc,
+      image: dest.image
+        ? `${req.protocol}://${req.get("host")}/${dest.image}`
+        : null
+    }));
+
+    res.json(formatted);
+  } catch (error) {
+    console.error("Erro ao buscar destinos:", error);
+    res.status(500).json({ message: error.message });
   }
 };
 
-// Pegar destino por ID
+/**
+ * Get destination by ID
+ */
 export const getDestinationById = async (req, res) => {
   try {
-    const destination = await Destination.findById(req.params.id).populate('package');
-    if (!destination) return res.status(404).json({ message: "Destination não encontrado" });
-    res.json(destination);
-  } catch (err) {
-    console.error('Error fetching destination:', err);
-    res.status(500).json({ message: err.message });
+    const destination = await Destination.findById(req.params.id).populate("package");
+    if (!destination) {
+      return res.status(404).json({ message: "Destination não encontrado" });
+    }
+
+    res.json({
+      ...destination._doc,
+      image: destination.image
+        ? `${req.protocol}://${req.get("host")}/${destination.image}`
+        : null
+    });
+  } catch (error) {
+    console.error("Erro ao buscar destino:", error);
+    res.status(500).json({ message: error.message });
   }
 };
 
-// Atualizar destino
+/**
+ * Update destination
+ */
 export const updateDestination = async (req, res) => {
   try {
     const destination = await Destination.findById(req.params.id);
-    if (!destination) return res.status(404).json({ message: "Destination não encontrado" });
+    if (!destination) {
+      return res.status(404).json({ message: "Destination não encontrado" });
+    }
 
     const { name, packageId, description, days, schedule, price } = req.body;
+
     if (name) destination.name = name;
     if (packageId) destination.package = packageId;
     if (description) destination.description = description;
-    if (days) destination.days = parseInt(days);
+    if (days) destination.days = Number(days);
     if (schedule) destination.schedule = schedule;
-    if (price) destination.price = parseFloat(price);
-    
-    // CORREÇÃO: usar req.file em vez de req.files
-    if (req.file) destination.image = req.file.path;
+    if (price) destination.price = Number(price);
+
+    // Update the stored image path when a new file is provided
+    if (req.file) {
+      destination.image = `uploads/destinations/${req.file.filename}`;
+    }
 
     await destination.save();
-    res.json({ message: "Destination atualizado!", destination });
-  } catch (err) {
-    console.error('Error updating destination:', err);
-    res.status(500).json({ message: err.message });
+
+    res.json({
+      message: "Destination atualizado com sucesso!",
+      destination
+    });
+  } catch (error) {
+    console.error("Erro ao atualizar destino:", error);
+    res.status(500).json({ message: error.message });
   }
 };
 
-// Deletar destino
+/**
+ * Delete destination
+ */
 export const deleteDestination = async (req, res) => {
   try {
     const destination = await Destination.findByIdAndDelete(req.params.id);
-    if (!destination) return res.status(404).json({ message: "Destination não encontrado" });
-    res.json({ message: "Destination deletado!" });
-  } catch (err) {
-    console.error('Error deleting destination:', err);
-    res.status(500).json({ message: err.message });
+    if (!destination) {
+      return res.status(404).json({ message: "Destination não encontrado" });
+    }
+
+    res.json({ message: "Destination deletado com sucesso!" });
+  } catch (error) {
+    console.error("Erro ao deletar destino:", error);
+    res.status(500).json({ message: error.message });
   }
 };

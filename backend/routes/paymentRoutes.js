@@ -1,13 +1,14 @@
-// routes/paymentRoutes.js
 import express from "express";
-import { initiatePayment, paymentCallback } from "../controllers/paymentController.js";
+import { createPayment, verifyPayment } from "../controllers/paymentController.js";
+import { flutterwaveWebhook } from "../controllers/paymentWebhook.js";
+import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// Iniciar pagamento
-router.post("/initiate", initiatePayment);
+router.post("/create", protect, createPayment);
+router.get("/verify", protect, verifyPayment);
 
-// Callback do Flutterwave
-router.get("/callback", paymentCallback);
+// Webhook (no auth)
+router.post("/webhook", express.json(), flutterwaveWebhook);
 
 export default router;

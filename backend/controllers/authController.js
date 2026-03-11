@@ -1,8 +1,9 @@
+// Admin auth controller
 import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
-// 📌 Cadastro do admin
+// Admin signup
 export const registerAdmin = async (req, res) => {
   try {
     const { name, email, password, secretCode } = req.body;
@@ -32,7 +33,7 @@ export const registerAdmin = async (req, res) => {
   }
 };
 
-// 📌 Login do admin
+// Admin login
 export const loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;

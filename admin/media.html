@@ -493,6 +493,14 @@
         <h3>Gallery</h3>
         <p>Upload images to the gallery</p>
       </div>
+      <div class="card" data-modal="promoModal">
+  <div class="card-icon" style="color:#ff8c00;">
+    <i class="fas fa-paper-plane"></i>
+  </div>
+  <h3 style="color:#ff8c00;">Send Promotion</h3>
+  <p>Send promotions and announcements to all registered users</p>
+</div>
+
     </div>
   </main>
 
@@ -773,6 +781,51 @@
     </div>
   </div>
 
+  <div id="promoModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 style="color:#ff8c00;">
+        <i class="fas fa-bullhorn"></i> New Promotion
+      </h2>
+      <span class="close">&times;</span>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="form-group">
+        <label for="promoTitle" style="color:#ff8c00;">Promotion Title *</label>
+        <input type="text" id="promoTitle" class="form-control" required>
+        <div class="error-message" id="promoTitleError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="promoText">Long Text *</label>
+        <textarea id="promoText" class="form-control" rows="6" required></textarea>
+        <div class="error-message" id="promoTextError"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Promotion Image *</label>
+        <div class="file-input-wrapper">
+          <div class="file-input-label">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>Choose image</span>
+          </div>
+          <input type="file" id="promoImage" accept="image/*" class="form-control"/>
+
+        </div>
+        <div class="error-message" id="promoImageError"></div>
+      </div>
+
+      <button class="btn btn-block" id="sendPromotion" style="background:#ff8c00;">
+        <i class="fas fa-paper-plane"></i> Send Promotion
+      </button>
+
+    </div>
+  </div>
+</div>
+
+
   <script>
 const API_URL = "http://localhost:5000/api";
 
@@ -1015,7 +1068,50 @@ document.querySelectorAll(".card").forEach(card => {
     }
   });
 });
+//===============================
+/////////////promotion///////////
+//===============================
+document.getElementById('sendPromotion').addEventListener('click', async function () {
+  const title = document.getElementById('promoTitle');
+  const text = document.getElementById('promoText');
+  const image = document.getElementById('promoImage');
 
+  if (!title.value || !text.value) {
+    alert("Title and message are required");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("title", title.value);
+  formData.append("message", text.value);
+
+  if (image.files.length > 0) {
+    formData.append("image", image.files[0]);
+  }
+
+  this.disabled = true;
+  this.innerText = "Sending...";
+
+  try {
+    const res = await fetch(`${API_URL}/promotions/send`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${getAuthToken()}`
+      },
+      body: formData
+    });
+
+    if (!res.ok) throw new Error("Failed");
+
+    alert("Promotion sent successfully!");
+    document.getElementById("promoModal").style.display = "none";
+  } catch (err) {
+    alert("Error sending promotion");
+  } finally {
+    this.disabled = false;
+    this.innerHTML = `<i class="fas fa-paper-plane"></i> Send Promotion`;
+  }
+});
 // Fechar modais
 document.querySelectorAll(".close").forEach(btn => {
   btn.addEventListener("click", () => {

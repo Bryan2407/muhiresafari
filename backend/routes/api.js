@@ -1,5 +1,8 @@
+// Public upload endpoints
 import express from "express";
 import multer from "multer";
+import path from "path";
+import { fileURLToPath } from "url";
 
 import { createBanner } from "../controllers/bannerController.js";
 import { createPackage } from "../controllers/packageController.js";
@@ -11,14 +14,19 @@ import { createGallery } from "../controllers/galleryController.js";
 
 const router = express.Router();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 // Multer config
+// Persist uploads under backend/uploads regardless of cwd
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, "uploads/"),
+  destination: (req, file, cb) =>
+    cb(null, path.join(__dirname, "..", "uploads")),
   filename: (req, file, cb) => cb(null, Date.now() + "-" + file.originalname)
 });
 const upload = multer({ storage });
 
-// Rotas
+// Routes
 router.post("/banner", upload.fields([{name:"image"}, {name:"video"}]), createBanner);
 router.post("/package", upload.single("image"), createPackage);
 router.post("/destination", upload.single("image"), createDestination);

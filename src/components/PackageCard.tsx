@@ -44,7 +44,7 @@ const PackageCard = ({
         </div>
         <div className="absolute top-4 left-4 bg-primary/90 backdrop-blur-sm px-3 py-1 rounded-full">
           <span className="text-white text-xs font-semibold uppercase">
-            {type === "package" ? "Pacote" : "Acomodação"}
+            {type === "package" ? "Package" : "Accommodation"}
           </span>
         </div>
       </div>
@@ -79,7 +79,7 @@ const PackageCard = ({
         <div className="flex items-center justify-between">
           {price && (
             <div>
-              <span className="text-sm text-muted-foreground">A partir de</span>
+              <span className="text-sm text-muted-foreground">From</span>
               <p className="text-2xl font-bold text-primary">{price}</p>
             </div>
           )}

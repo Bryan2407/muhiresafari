@@ -1,3 +1,4 @@
+// Accommodation CRUD controller
 import Acomodation from "../models/Acomodation.js";
 
 export const createAcomodation = async (req, res) => {

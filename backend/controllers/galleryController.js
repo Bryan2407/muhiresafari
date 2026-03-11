@@ -1,7 +1,7 @@
-// controllers/galleryController.js
+// Gallery CRUD controller
 import Gallery from "../models/Gallery.js";
 
-// 🟢 Criar nova galeria (várias imagens)
+// Create a new gallery (multiple images)
 export const createGallery = async (req, res) => {
   try {
     const { title, description } = req.body;
@@ -20,7 +20,7 @@ export const createGallery = async (req, res) => {
   }
 };
 
-// 🟢 Listar todas as galerias
+// List all galleries
 export const getAllGallery = async (req, res) => {
   try {
     const galleries = await Gallery.find();
@@ -30,7 +30,7 @@ export const getAllGallery = async (req, res) => {
   }
 };
 
-// 🟢 Buscar uma galeria específica
+// Get a specific gallery by ID
 export const getGalleryById = async (req, res) => {
   try {
     const gallery = await Gallery.findById(req.params.id);
@@ -43,7 +43,7 @@ export const getGalleryById = async (req, res) => {
   }
 };
 
-// 🟢 Atualizar uma galeria
+// Update a gallery (append new images)
 export const updateGallery = async (req, res) => {
   try {
     const { title, description } = req.body;
@@ -65,7 +65,7 @@ export const updateGallery = async (req, res) => {
   }
 };
 
-// 🟢 Deletar uma galeria
+// Delete a gallery
 export const deleteGallery = async (req, res) => {
   try {
     const gallery = await Gallery.findByIdAndDelete(req.params.id);

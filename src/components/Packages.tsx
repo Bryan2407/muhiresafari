@@ -4,9 +4,7 @@ import PackageCard from "./PackageCard";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
 import { toast } from "sonner";
-
-const API_BASE = "http://localhost:5000/api";
-const IMAGE_BASE = "http://localhost:5000/uploads/packages";
+import { getApiUrl, getImageUrl } from "@/lib/api-client";
 
 interface Package {
   _id: string;
@@ -25,7 +23,7 @@ const Packages = () => {
   useEffect(() => {
     const loadPackages = async () => {
       try {
-        const res = await fetch(`${API_BASE}/packages`);
+        const res = await fetch(getApiUrl("/packages"));
         const result = await res.json();
         setPackages(result.data || result);
       } catch (err) {
@@ -40,7 +38,7 @@ const Packages = () => {
   }, []);
 
   const handleViewMore = (packageId: string) => {
-    navigate(`/package/${packageId}`);
+    navigate(`/package-destinations/${packageId}`);
   };
 
   const handleViewAllPackages = () => {
@@ -94,7 +92,7 @@ const Packages = () => {
           {packages.slice(0, 4).map((pkg) => (
             <PackageCard 
               key={pkg._id}
-              image={`${IMAGE_BASE}/${pkg.image}`}
+              image={getImageUrl(pkg.image ? `packages/${pkg.image}` : '')}
               title={pkg.name}
               location={pkg.location || "Destination"}
               rating={pkg.rating || 4.5}

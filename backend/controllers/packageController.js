@@ -1,6 +1,7 @@
+// Package CRUD controller
 import Package from "../models/Package.js";
 
-// Criar pacote
+// Create a package
 export const createPackage = async (req, res) => {
   try {
     const { name, description } = req.body;
@@ -17,7 +18,7 @@ export const createPackage = async (req, res) => {
   }
 };
 
-// Obter todos
+// Get all packages
 export const getPackages = async (req, res) => {
   try {
     const packages = await Package.find().sort({ createdAt: -1 });
@@ -27,7 +28,7 @@ export const getPackages = async (req, res) => {
   }
 };
 
-// Obter por ID
+// Get package by ID
 export const getPackageById = async (req, res) => {
   try {
     const item = await Package.findById(req.params.id);
@@ -38,7 +39,7 @@ export const getPackageById = async (req, res) => {
   }
 };
 
-// Atualizar
+// Update a package
 export const updatePackage = async (req, res) => {
   try {
     const { name, description } = req.body;
@@ -53,7 +54,7 @@ export const updatePackage = async (req, res) => {
   }
 };
 
-// Deletar
+// Delete a package
 export const deletePackage = async (req, res) => {
   try {
     const deleted = await Package.findByIdAndDelete(req.params.id);

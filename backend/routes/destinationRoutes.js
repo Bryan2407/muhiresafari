@@ -1,3 +1,4 @@
+// Destination routes with image upload
 import express from "express";
 import multer from "multer";
 import fs from "fs";
@@ -13,7 +14,7 @@ import {
 
 const router = express.Router();
 
-// Obter __dirname em ES Modules
+// Get __dirname in ES Modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -21,14 +22,14 @@ const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     const uploadDir = path.join(__dirname, "../uploads/destinations");
     
-    // Criar diretório se não existir (usando fs promises)
+    // Create directory if it does not exist
     if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
     }
     cb(null, uploadDir);
   },
   filename: (req, file, cb) => {
-    // Nome do arquivo seguro
+    // Safe filename
     const uniqueName = Date.now() + "-" + Math.round(Math.random() * 1E9);
     const originalName = file.originalname.replace(/[^a-zA-Z0-9.]/g, "-");
     cb(null, uniqueName + "-" + originalName);
@@ -41,7 +42,7 @@ const upload = multer({
     fileSize: 10 * 1024 * 1024, // 10MB limit
   },
   fileFilter: (req, file, cb) => {
-    // Verificar se é imagem
+    // Only allow images
     if (file.mimetype.startsWith('image/')) {
       cb(null, true);
     } else {
@@ -50,7 +51,7 @@ const upload = multer({
   }
 });
 
-// Rotas
+// Routes
 router.get("/", getDestinations);
 router.get("/:id", getDestinationById);
 router.post("/", upload.single("image"), createDestination);

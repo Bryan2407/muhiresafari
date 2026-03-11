@@ -4,8 +4,7 @@ import PackageCard from "./PackageCard";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
 import { toast } from "sonner";
-
-const API_BASE = "http://localhost:5000/api";
+import { getApiUrl, getImageUrl } from "@/lib/api-client";
 
 interface Accommodation {
   _id: string;
@@ -16,7 +15,11 @@ interface Accommodation {
   description?: string;
 }
 
-const Accommodations = () => {
+interface AccommodationsProps {
+  showAll?: boolean;
+}
+
+const Accommodations = ({ showAll = false }: AccommodationsProps) => {
   const [accommodations, setAccommodations] = useState<Accommodation[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -24,7 +27,7 @@ const Accommodations = () => {
   useEffect(() => {
     const loadAccommodations = async () => {
       try {
-        const res = await fetch(`${API_BASE}/acomod-package`);
+        const res = await fetch(getApiUrl("/acomod-package"));
         const result = await res.json();
         setAccommodations(result.data || result);
       } catch (err) {
@@ -38,12 +41,8 @@ const Accommodations = () => {
     loadAccommodations();
   }, []);
 
-  const handleViewMore = (packageId: string) => {
-    navigate(`/all-accommodations?package=${packageId}`);
-  };
-
-  const handleViewAllAccommodations = () => {
-    navigate("/all-accommodations");
+  const handleViewAllCategories = () => {
+    navigate("/accommodation");
   };
 
   if (loading) {
@@ -78,22 +77,24 @@ const Accommodations = () => {
               Selected accommodations with guaranteed comfort and quality
             </p>
           </div>
-          <Button 
-            variant="outline" 
-            size="lg"
-            onClick={handleViewAllAccommodations}
-            className="hidden md:flex items-center gap-2 group"
-          >
-            View All
-            <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-          </Button>
+          {!showAll && (
+            <Button 
+              variant="outline" 
+              size="lg"
+              onClick={handleViewAllCategories}
+              className="hidden md:flex items-center gap-2 group"
+            >
+              View All
+              <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          )}
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {accommodations.slice(0, 4).map((accommodation) => (
+          {(showAll ? accommodations : accommodations.slice(0, 4)).map((accommodation) => (
             <PackageCard 
               key={accommodation._id}
-              image={`http://localhost:5000/${accommodation.image}`}
+              image={getImageUrl(accommodation.image)}
               title={accommodation.name}
               location={accommodation.location || "Location"}
               rating={accommodation.rating || 4.5}
@@ -104,17 +105,19 @@ const Accommodations = () => {
           ))}
         </div>
 
-        <div className="mt-8 text-center md:hidden">
-          <Button 
-            variant="outline" 
-            size="lg"
-            onClick={handleViewAllAccommodations}
-            className="w-full sm:w-auto"
-          >
-            View All Accommodations
-            <ChevronRight className="h-4 w-4 ml-2" />
-          </Button>
-        </div>
+        {!showAll && (
+          <div className="mt-8 text-center md:hidden">
+            <Button 
+              variant="outline" 
+              size="lg"
+              onClick={handleViewAllCategories}
+              className="w-full sm:w-auto"
+            >
+              View All Categories
+              <ChevronRight className="h-4 w-4 ml-2" />
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

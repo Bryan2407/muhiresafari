@@ -7,6 +7,7 @@ import PackageCard from "@/components/PackageCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import packagesBannerImage from "@/assets/about-hiking.jpg";
+import { getApiUrl, getImageUrl } from "@/lib/api-client";
 
 interface Package {
   id: string;
@@ -27,7 +28,7 @@ const AllPackages = () => {
   useEffect(() => {
     const fetchPackages = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/packages");
+        const response = await fetch(getApiUrl("/packages"));
         const result = await response.json();
         setPackages(result.data || result);
       } catch (error) {
@@ -44,7 +45,7 @@ const AllPackages = () => {
   const navigate = useNavigate();
 
   const handleViewMore = (id: string) => {
-    navigate(`/package/${id}`);
+    navigate(`/package-destinations/${id}`);
   };
 
   if (loading) {
@@ -84,7 +85,7 @@ const AllPackages = () => {
             {packages.map((pkg) => (
               <PackageCard
                 key={pkg.id}
-                image={`http://localhost:5000/uploads/packages/${pkg.image}`}
+                image={getImageUrl(pkg.image ? `packages/${pkg.image}` : '')}
                 title={pkg.name}
                 location={pkg.location}
                 rating={pkg.rating}
